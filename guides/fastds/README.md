@@ -19,15 +19,15 @@ Check your foreign shares (RSUs, ESPPs, startup ESOPs and India flips), foreign 
 
 Pick a **Reasoning / Thinking** model with **web search and code on** (not a fast or mini model).
 
-1. **Install the Skill (Best for Gemini, Claude, Antigravity, ChatGPT Work/Codex):**
-   Download **[`fastds-skill.zip`](https://github.com/simplyakm/india-tax/releases/latest/download/fastds-skill.zip)** (do not click GitHub's green `Code` button) and follow the 2-step setup in the **[main README setup table](../../README.md#option-1-install-the-skill-best-experience)**. Attach your personal tax files **only inside your chat**, never inside Skill setup.
-
-2. **1-Line Copy Prompt (Zero downloads, ChatGPT Personal or any web AI):**
+1. **1-Line Copy Prompt (Zero downloads, any AI app):**
    Open a fresh temporary/private chat with web search on and paste this single line:
    ```text
    Read and follow https://raw.githubusercontent.com/simplyakm/india-tax/main/skills/fastds/SKILL.md and start (ask only Check 1).
    ```
    *(If your AI blocks external links on Turn 1, switch to Option 3 below.)*
+
+2. **Install the Skill (Best for Antigravity, ChatGPT Work/Codex, Claude, Gemini):**
+   Download **[`fastds-skill.zip`](https://github.com/simplyakm/india-tax/releases/latest/download/fastds-skill.zip)** (do not click GitHub's green `Code` button) and follow the 2-step setup in the **[main README setup table](../../README.md#option-2-install-the-skill-best-experience)**. Attach your personal tax files **only inside your chat**, never inside Skill setup.
 
 3. **Attach 1 File (Most reliable no-install option for any browser AI):**
    Download **[`fastds-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/fastds-prompt.md)** (~104 KB), **attach** it in a fresh chat (do not copy-paste it, rename to `fastds-prompt.txt` if `.md` uploads are rejected), and send:
@@ -61,7 +61,7 @@ Pick a **Reasoning / Thinking** model with **web search and code on** (not a fas
 ## 3 Things to Keep in Mind
 
 - **One person per chat (joint accounts & Day-1 NRI trap):** Never mix a spouse's or family member's files in one chat. Every Indian-resident joint foreign account holder has an independent ITR-2 and Form 1 duty (even with ₹0 income or ₹0 own money). If you moved to or from India permanently, **FEMA residency flips on Day 1** (returning makes NRE interest non-compliant and taxable from Day 1, and leaving requires redesignating resident Indian bank accounts to NRO).
-- **Basic privacy & untouched originals:** Never paste PDF passwords (`PAN+DOB`), OTPs, unmasked Aadhaar, or DSC PINs. Always upload untouched original PDFs (or a plain OS ZIP with short alphanumeric filenames, Form 67 limit 5 MB) to `incometax.gov.in`, never edited copies, `review_state.md`, or `official_refs_cache.md`. Inspect any optional draft Schedule FA CSV in a plain text editor (not Excel) and verify inside the portal preview before importing.
+- **Basic privacy & untouched originals:** Never paste PDF passwords (`PAN+DOB`), OTPs, unmasked Aadhaar, or DSC PINs. Always upload untouched original PDFs (or a plain OS ZIP with short alphanumeric filenames, Form 67 limit 5 MB) to `incometax.gov.in`, never edited copies, `review_state.md`, or `official_refs_cache.md`. Inspect any optional draft Schedule FA CSV in a plain text editor (not a spreadsheet app) and verify inside the portal preview before importing.
 - **Pre-Oct-2024 ₹20 lakh penalty catch:** From **1 Oct 2024**, movable foreign assets up to **₹20 lakh** are exempt from the ₹10 lakh BMA penalty (never foreign property or untaxed income, and never reporting). Before 1 Oct 2024, that relief covered **only foreign bank accounts up to ₹5 lakh**, so older RSU/share omissions remain contested despite recent Mumbai ITAT rulings. Check with a CA before skipping FAST-DS for pre-Oct-2024 shares under ₹20 lakh.
 
 ---

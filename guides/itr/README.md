@@ -15,15 +15,15 @@ Organize and verify your personal Indian ITR (fresh return, checking a filed ret
 
 Pick a **Reasoning / Thinking** model with **web search and code/math on** (tax rules are looked up live for your financial year, not hardcoded).
 
-1. **Install the Skill (Best for Gemini, Claude, Antigravity, ChatGPT Work/Codex):**
-   Download **[`itr-skill.zip`](https://github.com/simplyakm/india-tax/releases/latest/download/itr-skill.zip)** (do not click GitHub's green `Code` button) and follow the 2-step setup in the **[main README setup table](../../README.md#option-1-install-the-skill-best-experience)**. Attach your personal tax files **only inside your chat**, never inside Skill setup.
-
-2. **1-Line Copy Prompt (Zero downloads, ChatGPT Personal or any web AI):**
+1. **1-Line Copy Prompt (Zero downloads, any AI app):**
    Open a fresh temporary/private chat with web search on and paste this single line:
    ```text
    Read and follow https://raw.githubusercontent.com/simplyakm/india-tax/main/skills/itr/SKILL.md and start (ask only Check 1).
    ```
    *(If your AI blocks external links on Turn 1, switch to Option 3 below.)*
+
+2. **Install the Skill (Best for Antigravity, ChatGPT Work/Codex, Claude, Gemini):**
+   Download **[`itr-skill.zip`](https://github.com/simplyakm/india-tax/releases/latest/download/itr-skill.zip)** (do not click GitHub's green `Code` button) and follow the 2-step setup in the **[main README setup table](../../README.md#option-2-install-the-skill-best-experience)**. Attach your personal tax files **only inside your chat**, never inside Skill setup.
 
 3. **Attach 1 File (Most reliable no-install option for any browser AI):**
    Download **[`itr-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/itr-prompt.md)** (~107 KB), **attach** it in a fresh chat (do not copy-paste it, rename to `itr-prompt.txt` if `.md` uploads are rejected), and send:
@@ -44,7 +44,7 @@ Pick a **Reasoning / Thinking** model with **web search and code/math on** (tax 
 ## 3 Things to Keep in Mind
 
 - **One person per chat & basic privacy:** Do not mix family members' files in one chat. Never paste PDF passwords (`PAN+DOB`), OTPs, EVC, unmasked Aadhaar (yours or a property buyer/seller/co-owner's), or DSC PINs. Use a personal device and mask IDs if you prefer (remember cloud AI has no legal privilege in India).
-- **Upload only untouched originals to `incometax.gov.in`:** Official Form 16 and TDS PDFs carry digital signatures that break if edited or re-printed. Never upload edited copies, `itr_review_state.md`, or `itr_rules_<period>.md` to the tax portal. If you request an optional draft Schedule FA CSV, inspect it in a plain text editor (not Excel) and verify inside the official portal preview before importing.
+- **Upload only untouched originals to `incometax.gov.in`:** Official Form 16 and TDS PDFs carry digital signatures that break if edited or re-printed. Never upload edited copies, `itr_review_state.md`, or `itr_rules_<period>.md` to the tax portal. If you request an optional draft Schedule FA CSV, inspect it in a plain text editor (not a spreadsheet app) and verify inside the official portal preview before importing.
 - **Watch key portal traps:** Check live due dates for your financial year, file any foreign tax credit statement (Form 67 / Form 44) **before** filing or revising your ITR, and e-verify within 30 days.
 
 ---

@@ -1,6 +1,6 @@
 # India Tax Skills (`simplyakm/india-tax`)
 
-Free, plain-text AI skills for **non-audit Indian individual taxpayers** (salaried or regular personal returns). Use them in **Gemini**, **Claude**, **Antigravity**, **ChatGPT**, or any browser AI to organize your tax records, verify numbers, and prepare clean working notes for your CA.
+Free, plain-text AI skills for **non-audit Indian individual taxpayers** (salaried or regular personal returns). Use them in **Antigravity**, **ChatGPT**, **Claude**, **Gemini**, or any browser AI to organize your tax records, verify numbers, and prepare clean working notes for your CA.
 
 ## Pick Your Skill
 
@@ -20,19 +20,7 @@ Free, plain-text AI skills for **non-audit Indian individual taxpayers** (salari
 
 Pick a **Reasoning / Thinking** model with **web search and code on** (not a fast or mini model). Do **not** click GitHub's green `Code` button.
 
-### Option 1: Install the Skill (Best experience)
-
-Download `itr-skill.zip` or `fastds-skill.zip` above. Attach your personal tax files **only inside your chat**, never inside Skill setup.
-
-| Platform | Supported Plans (Dec 2026) | Recommended Model | Setup & Run |
-|---|---|---|---|
-| **Gemini Web** *(Easiest)* | All personal Google plans + Gemini Enterprise | **Pro / Thinking** (Canvas and Deep Research off) | Unzip `<skill>-skill.zip` -> **Skills** (**Customize -> Skills**) -> **Create -> Upload** `<skill>` folder -> new chat -> **`/itr`** or **`/fastds`** |
-| **Claude Web / Desktop** | All plans + Claude Code | **Sonnet** or **Opus** (thinking on) | Turn on **Code execution and file creation** in **Settings -> Capabilities** -> **Plugins** (`claude.ai/plugins`) -> **Add -> Upload plugin** (`<skill>-skill.zip`) -> new chat -> **`/itr`** or **`/fastds`** |
-| **Antigravity Remote** *(Web / App / Mobile)* | All personal Google plans *(Work/Team needs admin opt-in)* | **Gemini Neon / Carbon** (paid) or **Helium** (all) | Unzip `<skill>-skill.zip` -> **Plugins -> Skills -> `+`** -> upload `<skill>` folder -> fresh Remote chat (**No Project**) -> **`/itr`** or **`/fastds`** |
-| **Antigravity Local / CLI** *(Best for 5+ files)* | All plans | **Gemini Neon / Carbon** (paid) or **Helium** (all) | Run `agy plugin install https://github.com/simplyakm/india-tax` -> open a plain empty, non-Git, non-synced folder in **Local Mode ("This Computer")** -> **`/itr`** or **`/fastds`** |
-| **ChatGPT (Work / Codex)** | Business, Enterprise, Healthcare, Edu, and Codex | **Thinking / Reasoning** | **Plugins -> Skills -> Add -> Upload from your computer** (`<skill>-skill.zip`) -> new chat -> **`/itr`** or **`/fastds`** |
-
-### Option 2: 1-Line Copy Prompt (Zero downloads, any web AI)
+### Option 1: 1-Line Copy Prompt (Zero downloads, any AI app)
 
 Open a fresh temporary/private chat (Reasoning/Thinking model, web search on) and paste one line:
 
@@ -47,6 +35,18 @@ Read and follow https://raw.githubusercontent.com/simplyakm/india-tax/main/skill
 ```
 
 *If your AI blocks external links on Turn 1, switch to **Option 3** below.*
+
+### Option 2: Install the Skill (Best experience)
+
+Download `itr-skill.zip` or `fastds-skill.zip` above. Attach your personal tax files **only inside your chat**, never inside Skill setup.
+
+| Platform | Supported Plans (Dec 2026) | Recommended Model | Setup & Run |
+|---|---|---|---|
+| **Antigravity Local / CLI** *(Best for 5+ files)* | All plans | **Gemini Neon / Carbon** (paid) or **Helium** (all) | Run `agy plugin install https://github.com/simplyakm/india-tax` -> open a plain empty, non-Git, non-synced folder in **Local Mode ("This Computer")** -> **`/itr`** or **`/fastds`** |
+| **Antigravity Remote** *(Web / App / Mobile)* | All personal Google plans *(Work/Team needs admin opt-in)* | **Gemini Neon / Carbon** (paid) or **Helium** (all) | Unzip `<skill>-skill.zip` -> **Plugins -> Skills -> `+`** -> upload `<skill>` folder -> fresh Remote chat (**No Project**) -> **`/itr`** or **`/fastds`** |
+| **ChatGPT (Work / Codex)** | Business, Enterprise, Healthcare, Edu, and Codex | **Thinking / Reasoning** | **Plugins -> Skills -> Add -> Upload from your computer** (`<skill>-skill.zip`) -> new chat -> **`/itr`** or **`/fastds`** |
+| **Claude Web / Desktop** | All plans + Claude Code | **Sonnet** or **Opus** (thinking on) | Turn on **Code execution and file creation** in **Settings -> Capabilities** -> **Plugins** (`claude.ai/plugins`) -> **Add -> Upload plugin** (`<skill>-skill.zip`) -> new chat -> **`/itr`** or **`/fastds`** |
+| **Gemini Web** *(Easiest)* | All personal Google plans + Gemini Enterprise | **Pro / Thinking** (Canvas and Deep Research off) | Unzip `<skill>-skill.zip` -> **Skills** (**Customize -> Skills**) -> **Create -> Upload** `<skill>` folder -> new chat -> **`/itr`** or **`/fastds`** |
 
 ### Option 3: Attach 1 File (Most reliable no-install option)
 
