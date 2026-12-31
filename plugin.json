@@ -1,0 +1,33 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "india-tax",
+  "displayName": "India Tax Skills",
+  "version": "1.0.0",
+  "description": "Free, pure-Markdown AI skills for non-audit Indian individual taxpayers (not tax, legal, FEMA, or investment advice). Includes /itr (evergreen Indian ITR working papers and 3-way tie-out) and /fastds (Schedule FA, Form 67/44, BMA 2015, FAST-DS 2026, and FEMA 1999) with live official-source checks.",
+  "suggestedPrompts": [
+    "Run /itr to prepare, check, or revise working papers for my non-audit Indian Income Tax Return",
+    "Run /fastds to prepare my Indian foreign assets, Schedule FA, Form 67, and FAST-DS 2026 working papers",
+    "Use /fastds to reconcile my RSU, ESPP, reverse-flipped startup ESOP, or returning NRI disclosures and FEMA exposure"
+  ],
+  "author": {
+    "name": "simplyakm",
+    "url": "https://github.com/simplyakm"
+  },
+  "homepage": "https://github.com/simplyakm/india-tax",
+  "repository": "https://github.com/simplyakm/india-tax",
+  "license": "MIT",
+  "keywords": [
+    "india-tax",
+    "agent-skills",
+    "itr",
+    "income-tax-return",
+    "schedule-fa",
+    "fast-ds-2026",
+    "form-67",
+    "form-44",
+    "black-money-act",
+    "fema",
+    "rsu",
+    "esop"
+  ]
+}
