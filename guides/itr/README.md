@@ -4,10 +4,12 @@
 
 Organize and verify your personal Indian ITR (fresh return, checking a filed return for accuracy, or revising one) strictly for **non-audit individual taxpayers**. Designed to start from zero files or your Form 16, AIS/26AS, or filed ITR PDF, guide the AI to ask 4 quick questions one at a time, and skip tracks that do not apply.
 
+**Goal:** Think of `/itr` as a **self-review and preparation companion, not a replacement for a Chartered Accountant (CA) or tax practitioner**. `/itr` helps you organize documents and save back-and-forth with your CA or tax practitioner. AI can make mistakes, so always consult a qualified CA or tax practitioner before filing, paying, or skipping a filing.
+
 > [!IMPORTANT]
 > - **Free personal project, not professional advice:** Zero fees or affiliation with the Income Tax Department, CBDT, RBI, SEBI, or ICAI. The author is **not** a CA, Advocate, Tax Return Preparer (TRP), e-Return Intermediary (ERI), or SEBI adviser. This plain-text skill has no code or portal connectors and instructs the AI to produce working notes only (not ITR JSON/XML, portal automation, return approvals, or investment advice).
 > - **Non-audit individuals only:** Excludes companies, LLPs, firms, HUFs, trusts, partners in audited firms, tax/statutory/AMT audits, and active statutory IT, BMA, FEMA, or ED notices.
-> - **Verify before filing & use data with caution:** AI makes mistakes and may read outdated pages, so verify every figure directly on the official portal/utility and with a qualified CA or Advocate before filing or paying. The author collects zero personal data, though cloud AI keeps short safety logs and carries no legal privilege in India. See [`NOTICE.md`](../../NOTICE.md) and [`SECURITY.md`](../../SECURITY.md).
+> - **Verify before filing & use data with caution:** AI can make mistakes and may read outdated pages, so always verify every figure, rule, and skip or filing choice directly on the official portal/utility and with a qualified CA, tax practitioner, or Advocate before filing, paying, or skipping a deadline. The author collects zero personal data, though cloud AI keeps short safety logs and carries no legal privilege in India. See [`NOTICE.md`](../../NOTICE.md) and [`SECURITY.md`](../../SECURITY.md).
 
 ---
 
@@ -26,7 +28,7 @@ Pick a **Reasoning / Thinking** model with **web search and code/math on** (tax 
    Download **[`itr-skill.zip`](https://github.com/simplyakm/india-tax/releases/latest/download/itr-skill.zip)** (do not click GitHub's green `Code` button) and follow the 2-step setup in the **[main README setup table](../../README.md#option-2-install-the-skill-best-experience)**. Attach your personal tax files **only inside your chat**, never inside Skill setup.
 
 3. **Attach 1 File (Most reliable no-install option for any browser AI):**
-   Download **[`itr-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/itr-prompt.md)** (~108 KB), **attach** it in a fresh chat (do not copy-paste it, rename to `itr-prompt.txt` if `.md` uploads are rejected), and send:
+   Download **[`itr-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/itr-prompt.md)** (~102 KB), **attach** it in a fresh chat (do not copy-paste it, rename to `itr-prompt.txt` if `.md` uploads are rejected), and send:
    ```text
    Follow the attached itr-prompt.md and start.
    ```
@@ -35,9 +37,9 @@ Pick a **Reasoning / Thinking** model with **web search and code/math on** (tax 
 
 ## How It Works
 
-1. **4 short questions, 1 at a time:** Reply in plain English (`Not sure` is always welcome). Upload your Form 16, AIS/26AS, or filed ITR PDF anytime and it skips questions your files already answer.
-2. **1 to 3 documents at a time:** Covers salary, multiple employers, deductions, house property, stocks/MFs/bonds, property sales, crypto/VDAs, non-audit F&O/intraday screening, foreign income/Schedule FA, and farming income. Everything else is skipped.
-3. **Clear summary + opt-in extras:** Reconciles your source docs vs AIS/26AS vs your return, compares tax regimes using live `.gov.in` rules, and offers extras (like a **draft Schedule FA CSV**, **pre-submit draft-preview check**, or **1-page CA summary**) only if you ask.
+1. **4 short questions, 1 at a time:** Reply in plain English (`Not sure` is always welcome). Upload your Form 16, AIS/26AS, or filed ITR PDF anytime and `/itr` skips questions your files already answer (tracks skipped based on your answers are listed clearly at exit so you can confirm them with a CA or tax practitioner).
+2. **1 to 3 documents at a time:** Covers salary, multiple employers, deductions, house property, stocks/MFs/bonds, property sales, crypto/VDAs, non-audit F&O/intraday screening, foreign income/Schedule FA, and farming income. Tracks you confirm do not apply are skipped.
+3. **Clear summary + opt-in extras:** Reconciles your source docs vs AIS/26AS vs your return, compares tax regimes using live `.gov.in` rules, and offers extras (like a **step-by-step `incometax.gov.in` portal filing & payment walkthrough**, **draft Schedule FA CSV**, **pre-submit draft-preview check**, or **1-page CA summary**) only when applicable and if you ask.
 
 ---
 
@@ -75,6 +77,7 @@ Go straight to a practising CA or Advocate if any of these apply:
 
 Whenever relevant, `/itr` instructs the AI to offer these in 1 short line (searching latest portal UI steps live when web search is on):
 - **3-Way Tie-Out:** Reconciles source docs vs annual portal statements vs your return/draft, separating expected variances (like joint/duplicate portal rows or rounding) from real errors.
+- **Latest-UI Portal Filing & Payment Walkthrough:** When an actionable, verified non-audit filing or payment applies (and zero hard stops exist), generates a strict-order `incometax.gov.in` guide (pre-ITR forms first, `e-Pay Tax` challan, schedule entry, draft preview pause, e-verification) to review with your CA or tax practitioner (tags menu labels to verify on screen if web search is off).
 - **Draft Schedule FA CSV Working Sheet:** For confirmed non-audit RORs with foreign assets (and no FEMA hard stop), formats verified Schedule FA rows to the latest `incometax.gov.in` CSV template (filling account details directly from your statements or keeping them masked if redacted).
 - **Pre-Submit Draft-Preview PDF Check:** After you manually enter numbers on the official portal/utility and export the draft preview PDF, compares it line by line against your working notes before you click Submit.
 - **Crisp 1-Page CA Summary:** Zero-PII executive notes with verified totals, discrepancies, open judgment calls, and the active Rule-Verification Table.

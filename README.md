@@ -1,18 +1,20 @@
 # India Tax Skills (`simplyakm/india-tax`)
 
-Free, plain-text AI skills for **non-audit Indian individual taxpayers** (salaried or regular personal returns). Use them in **Antigravity**, **ChatGPT**, **Claude**, **Gemini**, or any browser AI to organize your tax records, verify numbers, and prepare clean working notes for your CA.
+Free, plain-text AI skills for **non-audit Indian individual taxpayers** (salaried or regular personal returns) in **Antigravity**, **ChatGPT**, **Claude**, **Gemini**, or any browser AI.
+
+**Goal:** Think of these skills as a **preparation companion, not a replacement for a Chartered Accountant (CA), tax practitioner, or Advocate**. These skills help you organize records and save back-and-forth before a professional reviews your filing. AI can make mistakes, so always consult a qualified CA, tax practitioner, or Advocate before filing, paying, or skipping any filing or deadline.
 
 ## Pick Your Skill
 
 | Skill | What It Helps You Check (Non-Audit Individuals Only) | Guide & Downloads (Latest) |
 |---|---|---|
-| **`/itr`** *(v1.0.0)* | **Indian ITR (any financial year):** Fresh return, checking a filed return for accuracy, or revising one (salary, deductions, house property, stocks/MFs, property sales, crypto, foreign income + optional draft Schedule FA CSV, pre-submit draft check) | **[Read Guide](guides/itr/)** · **[`itr-skill.zip`](https://github.com/simplyakm/india-tax/releases/latest/download/itr-skill.zip)** · **[`itr-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/itr-prompt.md)** |
-| **`/fastds`** *(v1.0.0)* | **Foreign Assets & FAST-DS 2026 (deadline 31 Dec 2026):** Foreign RSUs/ESOPs, startup India flips, foreign bank/broker accounts, returning NRIs, Schedule FA + optional draft CSV, Form 67/44, Black Money Act, FAST-DS 2026, and FEMA | **[Read Guide](guides/fastds/)** · **[`fastds-skill.zip`](https://github.com/simplyakm/india-tax/releases/latest/download/fastds-skill.zip)** · **[`fastds-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/fastds-prompt.md)** |
+| **`/itr`** *(v1.0.0)* | **Indian ITR (any financial year):** Fresh return, checking a filed return for accuracy, or revising one (salary, deductions, house property, stocks/MFs, property sales, crypto, foreign income + optional draft Schedule FA CSV, pre-submit draft check, latest-UI portal walkthrough) | **[Read Guide](guides/itr/)** · **[`itr-skill.zip`](https://github.com/simplyakm/india-tax/releases/latest/download/itr-skill.zip)** · **[`itr-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/itr-prompt.md)** |
+| **`/fastds`** *(v1.0.0)* | **Foreign Assets & FAST-DS 2026 (deadline 31 Dec 2026):** Foreign RSUs/ESOPs, startup India flips, foreign bank/broker accounts, returning NRIs, Schedule FA + optional draft CSV, Form 67/44, Black Money Act, FAST-DS 2026, FEMA, and optional latest-UI portal walkthrough | **[Read Guide](guides/fastds/)** · **[`fastds-skill.zip`](https://github.com/simplyakm/india-tax/releases/latest/download/fastds-skill.zip)** · **[`fastds-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/fastds-prompt.md)** |
 
 > [!IMPORTANT]
 > - **Free personal project, not professional advice:** Zero fees or affiliation with the Income Tax Department, CBDT, RBI, SEBI, or ICAI. The author is **not** a CA, Advocate, Tax Return Preparer (TRP), e-Return Intermediary (ERI), or SEBI adviser. These plain-text skills have no code or portal connectors and instruct the AI to produce working notes only (not ITR JSON/XML, FAST-DS Form 1 upload files, portal automation, notice replies, or investment advice).
 > - **Non-audit individuals only:** Excludes companies, LLPs, firms, HUFs, trusts, partners in audited firms, tax/statutory audits, and active statutory tax, BMA, FEMA, or ED notices.
-> - **Verify before filing & use data with caution:** AI makes mistakes, so verify every figure and filing directly on official portals and with a qualified CA or Advocate before filing or paying. The author collects zero personal data, though cloud AI keeps short safety logs and carries no legal privilege in India. See [`NOTICE.md`](NOTICE.md) and [`SECURITY.md`](SECURITY.md).
+> - **Verify before filing & use data with caution:** AI can make mistakes, so always verify every figure, rule, and skip or filing choice directly on official portals and with a qualified CA, tax practitioner, or Advocate before filing, paying, or skipping a deadline. The author collects zero personal data, though cloud AI keeps short safety logs and carries no legal privilege in India. See [`NOTICE.md`](NOTICE.md) and [`SECURITY.md`](SECURITY.md).
 
 ---
 
@@ -50,7 +52,7 @@ Download `itr-skill.zip` or `fastds-skill.zip` above. Attach your personal tax f
 
 ### Option 3: Attach 1 File (Most reliable no-install option)
 
-1. Download **[`itr-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/itr-prompt.md)** (~108 KB) or **[`fastds-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/fastds-prompt.md)** (~105 KB).
+1. Download **[`itr-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/itr-prompt.md)** (~102 KB) or **[`fastds-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/fastds-prompt.md)** (~106 KB).
 2. Open a fresh temporary/private chat (Reasoning/Thinking model, web search on), **attach the file** (do not copy-paste it, rename `.md` to `.txt` if rejected), and send:
 
 ```text

@@ -47,7 +47,7 @@ Verify live for the user's exact 12-month period (`01 Apr` to `31 Mar`):
 - **Non-Audit Deadlines ONLY (Never Apply an Audit Due Date):**
   - Distinguish the live **non-business** original due date from any distinct **non-audit business/profession** original due date (crucial for regime opt-out and loss carry-forward).
   - Check late CBDT extension circulars, belated return window/fees/regime-lock/loss-forfeiture rules, revised return window (free vs. paid fee tiers, regular-assessment cutoff, and whether a belated return can be revised), updated-return eligibility/additional-tax slabs/statutory bars (nil-tax, refund, loss, prior CRS/search/proceeding bars), foreign tax credit statement deadlines (including on updated returns), and e-verification window + effect of late verification.
-- **Domestic Non-Income Mandatory Filing Triggers:** Check live mandatory filing triggers even below the basic exemption limit (high current/savings bank deposits, foreign travel expenditure, electricity expenditure, high TDS/TCS, or high business/profession receipts).
+- **Domestic Non-Income Mandatory Filing Triggers (Never Auto-Skip Low Income):** Check live mandatory filing triggers even below the basic exemption limit (high current/savings bank deposits, foreign travel expenditure, electricity expenditure, high TDS/TCS, or high business/profession receipts). Never conclude "no ITR needed" purely from low income without asking 1 quick check covering those triggers, ROR zero-income foreign-asset/joint-account filing duty, TDS/TCS refund claims, and loss carry-forward, then exiting in **Mode 3** with the exact verification footer advising confirmation with a CA or tax practitioner before skipping.
 
 ---
 

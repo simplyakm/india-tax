@@ -400,11 +400,11 @@ def build_all_in_one_prompt(slug: str, skill_dir: Path, guide_path: Path) -> Pat
             "or any tax/TP/AMT/statutory audit or >10% foreign-company ODI APR case (`Sec 44AB`/`Sec 63`/`Sec 92E`/`Sec 172`).\n"
         )
         verify_line = (
-            "> - **Not tax, legal, FEMA, or investment advice (working papers only):** Instructs the AI never to create ITR JSON/XML or FAST-DS Form 1 upload files, "
+            "> - **Preparation companion only, not a replacement for a CA or Advocate (working papers only, not professional advice):** Instructs the AI never to create ITR JSON/XML or FAST-DS Form 1 upload files, "
             "automate portals, represent you or draft IT/BMA/FEMA/ED notice replies, appeal pleadings, legal opinions, or RBI compounding petitions, "
-            "or give buy/sell/hold or security/ETF/fund advice. Any optional draft Schedule FA CSV working sheet is strictly an uncertified local worksheet "
-            "to inspect, complete any masked placeholders offline if redacted, and verify before import. AI can make mistakes. Verify every figure, citation, "
-            "and irreversible filing (`FAST-DS Form 1` / `ITNS 289`) with a qualified CA or Advocate before filing or paying.\n"
+            "or give buy/sell/hold or security/ETF/fund advice. Any optional draft Schedule FA CSV working sheet or portal walkthrough is strictly an uncertified guide "
+            "to inspect, complete any masked placeholders offline if redacted, and verify before acting. AI is not a tax or legal expert and can make mistakes. Verify every figure, citation, "
+            "skip decision, and irreversible filing (`FAST-DS Form 1` / `ITNS 289`) with a qualified CA or Advocate before filing, paying, or skipping any deadline.\n"
         )
         source_line = (
             "> - **Original MIT-licensed Markdown checklists:** Zero copied government PDFs, scripts, or binaries. "
@@ -418,11 +418,11 @@ def build_all_in_one_prompt(slug: str, skill_dir: Path, guide_path: Path) -> Pat
             "or any statutory/tax/TP/AMT/special audit or >10% foreign-company ODI APR case.\n"
         )
         verify_line = (
-            "> - **Not tax, legal, FEMA, or investment advice (working papers only):** Instructs the AI never to create ITR JSON/XML, automate "
+            "> - **Preparation companion only, not a replacement for a CA, tax practitioner, or Advocate (working papers only, not professional advice):** Instructs the AI never to create ITR JSON/XML, automate "
             "portals, call a return approved or ready to submit, draft notice replies, appeals, legal opinions, or "
             "compounding petitions, or give buy/sell/hold or security/ELSS/ETF/fund advice. Any optional draft Schedule FA CSV "
-            "working sheet is strictly an uncertified local worksheet to inspect, complete any masked placeholders offline if redacted, and verify before import. "
-            "AI can make mistakes. Verify every figure, rule, and filing directly on the official Income Tax portal/utility and with a qualified CA or Advocate before filing or paying.\n"
+            "working sheet or portal walkthrough is strictly an uncertified guide to inspect, complete any masked placeholders offline if redacted, and verify before acting. "
+            "AI is not a tax expert and can make mistakes. Verify every figure, rule, skip decision, and filing directly on the official Income Tax portal/utility and with a qualified CA, tax practitioner, or Advocate before filing, paying, or skipping any deadline.\n"
         )
         source_line = (
             "> - **Original MIT-licensed Markdown checklists:** Zero copied government PDFs, scripts, or binaries. "
