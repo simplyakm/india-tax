@@ -8,7 +8,7 @@ Check your foreign shares (RSUs, ESPPs, startup ESOPs and India flips), foreign 
 > **Key Deadline (IST):** **31 Dec 2026 (11:59 PM)** is the hard deadline for **FAST-DS 2026 Form 1** (not extended as of 30 Dec 2026) and for **AY 2026-27 belated or free revised ITRs**. You do **not** pay FAST-DS on 31 Dec (payment runs after Form 2 arrives). From **1 Jan to 31 Mar 2027**, paid AY 2026-27 ITR revisions and Form 67 stay open.
 
 > [!CAUTION]
-> - **Free personal project, not professional advice:** Zero fees or affiliation with any company, AI provider, Income Tax Department, CBDT, RBI, SEBI, or ICAI. The author is **not** a CA, Advocate, Tax Return Preparer (TRP), e-Return Intermediary (ERI), or SEBI adviser. Outputs are AI working notes only (never creates ITR JSON/XML or FAST-DS Form 1 upload files, never automates portals, never drafts notice replies or RBI compounding petitions, and never gives investment advice).
+> - **Free personal project, not professional advice:** Zero fees or affiliation with any company, AI provider, Income Tax Department, CBDT, RBI, SEBI, or ICAI. The author is **not** a CA, Advocate, Tax Return Preparer (TRP), e-Return Intermediary (ERI), or SEBI adviser. This plain-text skill has no code or portal connectors and instructs the AI to produce working notes only (not ITR JSON/XML, FAST-DS Form 1 upload files, portal automation, notice replies, RBI compounding petitions, or investment advice).
 > - **Irreversible filings & zero FEMA immunity:** Under FAST-DS 2026, **Form 1 cannot be changed once Form 2 is issued**, **Challan ITNS 289 payments (including wrong Minor Heads) are non-refundable**, errors can void your declaration, and FAST-DS gives **zero immunity under FEMA, PMLA, or FCRA** (disclosures can be shared with RBI and ED).
 > - **Non-audit individuals only:** Excludes companies, LLPs, firms, HUFs, trusts, partners in audited firms, tax/statutory audits, and >10% foreign-company ODI APR cases.
 > - **Verify before filing & use data with caution:** AI makes mistakes, so verify every figure and legal point with a qualified CA or Advocate before filing or paying. The author collects zero personal data, though cloud AI keeps short safety logs and carries no legal privilege in India. See [`NOTICE.md`](../../NOTICE.md) and [`SECURITY.md`](../../SECURITY.md).
@@ -30,7 +30,7 @@ Pick a **Reasoning / Thinking** model with **web search and code on** (not a fas
    Download **[`fastds-skill.zip`](https://github.com/simplyakm/india-tax/releases/latest/download/fastds-skill.zip)** (do not click GitHub's green `Code` button) and follow the 2-step setup in the **[main README setup table](../../README.md#option-2-install-the-skill-best-experience)**. Attach your personal tax files **only inside your chat**, never inside Skill setup.
 
 3. **Attach 1 File (Most reliable no-install option for any browser AI):**
-   Download **[`fastds-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/fastds-prompt.md)** (~104 KB), **attach** it in a fresh chat (do not copy-paste it, rename to `fastds-prompt.txt` if `.md` uploads are rejected), and send:
+   Download **[`fastds-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/fastds-prompt.md)** (~105 KB), **attach** it in a fresh chat (do not copy-paste it, rename to `fastds-prompt.txt` if `.md` uploads are rejected), and send:
    ```text
    Follow the attached fastds-prompt.md and start.
    ```
@@ -39,8 +39,8 @@ Pick a **Reasoning / Thinking** model with **web search and code on** (not a fas
 
 ## How It Works
 
-1. **Starts with zero files:** Asks **7 short plain-English questions one at a time** (`Not sure` is always welcome) and skips anything your uploaded ITRs or statements already answer.
-2. **1 to 3 documents at a time:** Checks past ITRs, foreign statements, FX rates, and valuations across all years, and checks `.gov.in` and `rbi.org.in` live for post-30 Dec updates. Everything that does not apply to you is skipped.
+1. **Starts with zero files:** Guides the AI to ask **7 short plain-English questions one at a time** (`Not sure` is always welcome) and skip anything your uploaded ITRs or statements already answer.
+2. **1 to 3 documents at a time:** Guides the AI to check past ITRs, foreign statements, FX rates, and valuations across all years, and to search `.gov.in`, `rbi.org.in`, `fbil.org.in`, and `sbi.co.in` live (when web search is on) for post-30 Dec updates and FX rates on top of its 30 Dec 2026 baseline. Tracks that do not apply to you are skipped.
 3. **Clear side-by-side options + opt-in extras:** Compares your lawful options with INR costs and tradeoffs (you decide), plus an optional **1-page CA summary** and **draft Schedule FA CSV** (when eligible).
 
 ---
@@ -96,7 +96,7 @@ You can usually skip the **tax and FAST-DS** check if **any 1** of these covers 
 Go straight to a practising CA or Advocate if any of these apply:
 - **Not an individual:** Companies, LLPs, partnership firms, charitable trusts/NPOs, societies, AOPs/BOIs, or HUFs. *(Legal heirs acting for a deceased non-audit individual stay in scope.)*
 - **Audit or ODI triggers:** Business turnover over ₹1 crore (or ₹10 crore digital), profession receipts over ₹50 lakh, lower-than-presumptive profits (including F&O or intraday triggers under Sec 44AB / TY 2026-27 Sec 63), transfer pricing (Sec 92E / Sec 172), AMT reports, **any partner** (working or sleeping) or covered community-of-property spouse of such a partner in an audited or transfer-pricing firm, or >10% foreign-company stake/control (ODI Annual Performance Report).
-- **Active statutory notices or professional filings:** Active statutory IT, BMA, FEMA, or ED notices block DIY Form 1/CSV and legal replies *(routine informational NUDGE/CRS SMS or emails stay eligible)*. Never creates ITR JSON/XML or FAST-DS Form 1 upload files, never automates portals, never drafts notice replies or RBI compounding petitions, and never gives investment advice.
+- **Active statutory notices or professional filings:** Active statutory IT, BMA, FEMA, or ED notices block DIY Form 1/CSV and legal replies *(routine informational NUDGE/CRS SMS or emails stay eligible)*. This plain-text skill contains no code or portal connectors and instructs the AI never to create ITR JSON/XML or FAST-DS Form 1 upload files, automate portals, draft notice replies or RBI compounding petitions, or give investment advice.
 - *Still okay to use:* Regular salaried or non-audit individuals who only need a one-off CA or valuer certificate (like TY 2026-27 Form 44 when foreign tax is ₹1 lakh or more, a Category-I Merchant Banker ESOP valuation, a FAST-DS foreign valuer report, or Form 15CB/146).
 
 </details>
@@ -113,19 +113,20 @@ Go straight to a practising CA or Advocate if any of these apply:
 | **Foreign Income & Sales** | Foreign tax forms (like 1042-S) **plus Jan to Mar statements** (for Indian FY Apr to Mar), sale confirmations, tax-paid proof |
 | **Returning NRI / Other / Notices** | Travel/passport date summary for NR/RNOR years, retirement statements (401(k)/IRA + Form 10-EE), property/crypto/loan/insurance/gift/joint records, or any notice (for a factual timeline and eligibility check only) |
 
-- **Opt-In Draft Schedule FA CSV Working Sheet:** If you are a confirmed non-audit ROR with Schedule FA rows to file or revise (and no FEMA hard stop or active statutory notice), `/fastds` will ask if you want a draft Schedule FA CSV matched to the latest `incometax.gov.in` template (filling account details directly from your statements or keeping them masked if redacted).
+- **Opt-In Draft Schedule FA CSV Working Sheet:** If you are a confirmed non-audit ROR with Schedule FA rows to file or revise (and no FEMA hard stop or active statutory notice), `/fastds` instructs the AI to ask if you want a draft Schedule FA CSV matched to the latest `incometax.gov.in` template (filling account details directly from your statements or keeping them masked if redacted).
 
 </details>
 
 <details>
-<summary><strong>Cleanup & official government portals</strong></summary>
+<summary><strong>Cleanup & official portals / rate sources</strong></summary>
 
 - **Clean up when done:** Delete your temporary folder (including `review_state.md`, `official_refs_cache.md`, any `draft_schedule_fa_*.csv`, and copies), empty Trash / Recycle Bin, and delete the AI chat.
-- **Official government portals:**
+- **Official portals & prescribed rate sources:**
   - CBDT Notifications & FAQs: `https://www.incometaxindia.gov.in` *(Notification No. 114/2026, FAST-DS FAQs Q1 to Q50, Supplementary FAQs Q51 to Q93)*
   - Income Tax e-Filing Portal: `https://www.incometax.gov.in` *(Help -> All Topics -> e-Filing Services -> Foreign Assets of Small Taxpayers Disclosure Scheme 2026 for ITNS 289 FAQs)*
   - Official Gazette of India: `https://egazette.gov.in`
   - RBI (FEMA Master Directions & Reference Rates): `https://www.rbi.org.in`
+  - FBIL & SBI Reference / TTBR FX Rates: `https://www.fbil.org.in` and `https://sbi.co.in` *(SBI public card rates show recent days only, confirm historical dates via AD bank or payroll FX sheet)*
   - RBI PRAVAAH Portal (Compounding): `https://pravaah.rbi.org.in`
 
 </details>

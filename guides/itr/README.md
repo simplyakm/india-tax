@@ -2,10 +2,10 @@
 
 **Skill version:** v1.0.0 · **Works for any financial year (last reviewed: 30 Dec 2026)**
 
-Organize and verify your personal Indian ITR (fresh return, checking a filed return for accuracy, or revising one) strictly for **non-audit individual taxpayers**. Starts from zero files or your Form 16, AIS/26AS, or filed ITR PDF, asks 4 quick questions one at a time, and skips everything that does not apply.
+Organize and verify your personal Indian ITR (fresh return, checking a filed return for accuracy, or revising one) strictly for **non-audit individual taxpayers**. Designed to start from zero files or your Form 16, AIS/26AS, or filed ITR PDF, guide the AI to ask 4 quick questions one at a time, and skip tracks that do not apply.
 
 > [!IMPORTANT]
-> - **Free personal project, not professional advice:** Zero fees or affiliation with the Income Tax Department, CBDT, RBI, SEBI, or ICAI. The author is **not** a CA, Advocate, Tax Return Preparer (TRP), e-Return Intermediary (ERI), or SEBI adviser. Outputs are AI working notes only (never creates ITR JSON/XML, never automates portals, never calls a return "approved" or "ready to submit", and never gives investment advice).
+> - **Free personal project, not professional advice:** Zero fees or affiliation with the Income Tax Department, CBDT, RBI, SEBI, or ICAI. The author is **not** a CA, Advocate, Tax Return Preparer (TRP), e-Return Intermediary (ERI), or SEBI adviser. This plain-text skill has no code or portal connectors and instructs the AI to produce working notes only (not ITR JSON/XML, portal automation, return approvals, or investment advice).
 > - **Non-audit individuals only:** Excludes companies, LLPs, firms, HUFs, trusts, partners in audited firms, tax/statutory/AMT audits, and active statutory IT, BMA, FEMA, or ED notices.
 > - **Verify before filing & use data with caution:** AI makes mistakes and may read outdated pages, so verify every figure directly on the official portal/utility and with a qualified CA or Advocate before filing or paying. The author collects zero personal data, though cloud AI keeps short safety logs and carries no legal privilege in India. See [`NOTICE.md`](../../NOTICE.md) and [`SECURITY.md`](../../SECURITY.md).
 
@@ -13,7 +13,7 @@ Organize and verify your personal Indian ITR (fresh return, checking a filed ret
 
 ## Quick Start (Pick 1 of 3 Simple Ways)
 
-Pick a **Reasoning / Thinking** model with **web search and code/math on** (tax rules are looked up live for your financial year, not hardcoded).
+Pick a **Reasoning / Thinking** model with **web search and code/math on** (tax rules are not hardcoded, so web search lets the AI look them up live for your financial year).
 
 1. **1-Line Copy Prompt (Zero downloads, any AI app):**
    Open a fresh temporary/private chat with web search on and paste this single line:
@@ -26,7 +26,7 @@ Pick a **Reasoning / Thinking** model with **web search and code/math on** (tax 
    Download **[`itr-skill.zip`](https://github.com/simplyakm/india-tax/releases/latest/download/itr-skill.zip)** (do not click GitHub's green `Code` button) and follow the 2-step setup in the **[main README setup table](../../README.md#option-2-install-the-skill-best-experience)**. Attach your personal tax files **only inside your chat**, never inside Skill setup.
 
 3. **Attach 1 File (Most reliable no-install option for any browser AI):**
-   Download **[`itr-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/itr-prompt.md)** (~107 KB), **attach** it in a fresh chat (do not copy-paste it, rename to `itr-prompt.txt` if `.md` uploads are rejected), and send:
+   Download **[`itr-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/itr-prompt.md)** (~108 KB), **attach** it in a fresh chat (do not copy-paste it, rename to `itr-prompt.txt` if `.md` uploads are rejected), and send:
    ```text
    Follow the attached itr-prompt.md and start.
    ```
@@ -66,14 +66,14 @@ Pick a **Reasoning / Thinking** model with **web search and code/math on** (tax 
 Go straight to a practising CA or Advocate if any of these apply:
 - **Not an individual:** Companies, LLPs, partnership firms, charitable trusts or NPOs, societies, AOPs/BOIs, or HUFs. *(Legal heirs acting for a deceased non-audit individual stay in scope.)*
 - **Audit, transfer-pricing, or AMT triggers:** Statutory tax audit, other-law audit, special or inventory-valuation audit, transfer-pricing report, current-year AMT accountant report, **any partner** (working or sleeping) or covered community-of-property spouse of such a partner in an audited or transfer-pricing firm, or >10% foreign-company ODI Annual Performance Report (APR). *(A partner in a confirmed non-audited firm stays in scope for personal ITR notes.)*
-- **Active statutory notices or professional filings:** Active statutory IT scrutiny, assessment, reassessment, BMA, FEMA, or ED notices *(routine processing intimations and informational NUDGE/CRS alerts stay in scope)*. This skill never creates ITR JSON/XML or CA/valuer/merchant-banker certificates, never calls a return "approved" or "ready to submit", never automates portals, and never gives buy/sell/hold, ELSS, or tax-loss-harvesting advice.
+- **Active statutory notices or professional filings:** Active statutory IT scrutiny, assessment, reassessment, BMA, FEMA, or ED notices *(routine processing intimations and informational NUDGE/CRS alerts stay in scope)*. This plain-text skill contains no code or portal connectors and instructs the AI never to create ITR JSON/XML or CA/valuer/merchant-banker certificates, call a return "approved" or "ready to submit", automate portals, or give buy/sell/hold, ELSS, or tax-loss-harvesting advice.
 
 </details>
 
 <details>
 <summary><strong>Optional built-in checks (offered only if relevant)</strong></summary>
 
-Whenever relevant, `/itr` offers these in 1 short line (using live web-searched portal UI steps):
+Whenever relevant, `/itr` instructs the AI to offer these in 1 short line (searching latest portal UI steps live when web search is on):
 - **3-Way Tie-Out:** Reconciles source docs vs annual portal statements vs your return/draft, separating expected variances (like joint/duplicate portal rows or rounding) from real errors.
 - **Draft Schedule FA CSV Working Sheet:** For confirmed non-audit RORs with foreign assets (and no FEMA hard stop), formats verified Schedule FA rows to the latest `incometax.gov.in` CSV template (filling account details directly from your statements or keeping them masked if redacted).
 - **Pre-Submit Draft-Preview PDF Check:** After you manually enter numbers on the official portal/utility and export the draft preview PDF, compares it line by line against your working notes before you click Submit.
@@ -85,24 +85,25 @@ Whenever relevant, `/itr` offers these in 1 short line (using live web-searched 
 <summary><strong>How `/itr` stays evergreen every year (2026, 2027, 2028+)</strong></summary>
 
 No yearly slabs, tax rates, limits, due dates, CII numbers, or Act-specific statutory section or form mappings are hardcoded inside `/itr` (everyday names like Form 16 or AIS are matched to live official form names for your chosen financial year).
-1. **Live official lookup:** Once you pick your financial year, the AI checks official Indian government portals live for the governing Act, slabs, rates, and non-audit deadlines.
-2. **Saved for your session:** Local desktop AIs save verified rules to `./itr_rules_<period>.md` in your private working folder (never inside the skill folder). Web AIs keep the exact same table inside your chat snapshot.
-3. **Partial fail-closed (no guessing):** If web search is off or one rule is blocked, the AI completes verified tracks, marks only the missing rule `UNVERIFIED`, marks dependent totals `INCOMPLETE - pending [exact item]`, and gives you direct `.gov.in` links to attach 1 to 2 official PDFs. *(Non-audit status stays strictly full fail-closed.)*
+1. **Guided live lookup:** Once you pick your financial year, `/itr` instructs the AI (when web search is on) to check official `.gov.in` portals plus prescribed rate and guidance sources (`rbi.org.in`, `fbil.org.in`, `sbi.co.in`, `icai.org`) live for the governing Act, slabs, rates, and non-audit deadlines.
+2. **Saved for your session:** Local desktop AIs are instructed to save compact verified rules to `./itr_rules_<period>.md` in your private working folder (never inside the skill folder), while browser AIs keep the exact same table inside your chat snapshot.
+3. **Partial fail-closed instructions (no guessing):** If web search is off or one rule is blocked, `/itr` instructs the AI to finish verified tracks, mark only the missing rule `UNVERIFIED`, mark dependent totals `INCOMPLETE - pending [exact item]`, and give official portal URLs and search steps (never invented deep URLs) so you can attach the 1 to 2 official PDFs, bank FX proofs, or blank CSV templates needed. *(Non-audit status stays strictly full fail-closed. Because AI models can still slip, always verify on `incometax.gov.in`.)*
 
 </details>
 
 <details>
-<summary><strong>Privacy tips, cleanup & official government portals</strong></summary>
+<summary><strong>Privacy tips, cleanup & official portals / rate sources</strong></summary>
 
 - **True offline redaction:** If you want to hide PAN, Aadhaar, or account numbers in a PDF copy, use a true offline Redact tool or flatten pages to images (drawing black boxes and clicking normal Print to PDF leaves selectable text underneath). Never use online "unlock PDF" or "merge PDF" websites.
 - **Clean up when done:** Delete your temporary folder (including `itr_review_state.md`, `itr_rules_<period>.md`, any `draft_schedule_fa_*.csv`, draft previews, and unlocked copies), empty Trash / Recycle Bin, and delete the AI chat.
-- **Official government portals:**
+- **Official portals & prescribed rate/guidance sources:**
   - CBDT Laws, Rules, Notifications & Circulars: `https://www.incometaxindia.gov.in`
   - Income Tax e-Filing Portal & Offline Utility: `https://www.incometax.gov.in`
   - TRACES (TDS / Tax Credit Portal): `https://www.tdscpc.gov.in`
   - Official Gazette of India: `https://egazette.gov.in`
   - Enacted Union Finance Acts: `https://www.indiabudget.gov.in`
   - CBDT Press Releases (PIB): `https://pib.gov.in`
-  - RBI / FBIL / SBI Reference FX Rates: `https://www.rbi.org.in` / `https://www.fbil.org.in` / `https://sbi.co.in`
+  - RBI / FBIL / SBI Reference FX Rates: `https://www.rbi.org.in` / `https://www.fbil.org.in` / `https://sbi.co.in` *(SBI public card rates show recent days only, confirm historical dates via AD bank or payroll FX sheet)*
+  - ICAI Tax Audit Turnover Guidance (F&O / Intraday): `https://www.icai.org`
 
 </details>

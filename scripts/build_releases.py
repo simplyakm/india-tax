@@ -400,11 +400,15 @@ def build_all_in_one_prompt(slug: str, skill_dir: Path, guide_path: Path) -> Pat
             "or any tax/TP/AMT/statutory audit or >10% foreign-company ODI APR case (`Sec 44AB`/`Sec 63`/`Sec 92E`/`Sec 172`).\n"
         )
         verify_line = (
-            "> - **Not tax, legal, FEMA, or investment advice (working papers only):** Never creates ITR JSON/XML or FAST-DS Form 1 upload files, "
-            "never automates portals, never represents you or drafts IT/BMA/FEMA/ED notice replies, appeal pleadings, legal opinions, or RBI compounding petitions, "
-            "and never gives buy/sell/hold or security/ETF/fund advice. Any optional draft Schedule FA CSV working sheet is strictly an uncertified local worksheet "
+            "> - **Not tax, legal, FEMA, or investment advice (working papers only):** Instructs the AI never to create ITR JSON/XML or FAST-DS Form 1 upload files, "
+            "automate portals, represent you or draft IT/BMA/FEMA/ED notice replies, appeal pleadings, legal opinions, or RBI compounding petitions, "
+            "or give buy/sell/hold or security/ETF/fund advice. Any optional draft Schedule FA CSV working sheet is strictly an uncertified local worksheet "
             "to inspect, complete any masked placeholders offline if redacted, and verify before import. AI can make mistakes. Verify every figure, citation, "
             "and irreversible filing (`FAST-DS Form 1` / `ITNS 289`) with a qualified CA or Advocate before filing or paying.\n"
+        )
+        source_line = (
+            "> - **Original MIT-licensed Markdown checklists:** Zero copied government PDFs, scripts, or binaries. "
+            "Always verify the latest rules and rates live on official `.gov.in` portals, `rbi.org.in`, `fbil.org.in`, and `sbi.co.in` (or AD bank FX / exchange confirmations).\n\n"
         )
     else:
         scope_line = (
@@ -414,11 +418,15 @@ def build_all_in_one_prompt(slug: str, skill_dir: Path, guide_path: Path) -> Pat
             "or any statutory/tax/TP/AMT/special audit or >10% foreign-company ODI APR case.\n"
         )
         verify_line = (
-            "> - **Not tax, legal, FEMA, or investment advice (working papers only):** Never creates ITR JSON/XML, never automates "
-            "portals, never calls a return approved or ready to submit, never drafts notice replies, appeals, legal opinions, or "
-            "compounding petitions, and never gives buy/sell/hold or security/ELSS/ETF/fund advice. Any optional draft Schedule FA CSV "
+            "> - **Not tax, legal, FEMA, or investment advice (working papers only):** Instructs the AI never to create ITR JSON/XML, automate "
+            "portals, call a return approved or ready to submit, draft notice replies, appeals, legal opinions, or "
+            "compounding petitions, or give buy/sell/hold or security/ELSS/ETF/fund advice. Any optional draft Schedule FA CSV "
             "working sheet is strictly an uncertified local worksheet to inspect, complete any masked placeholders offline if redacted, and verify before import. "
             "AI can make mistakes. Verify every figure, rule, and filing directly on the official Income Tax portal/utility and with a qualified CA or Advocate before filing or paying.\n"
+        )
+        source_line = (
+            "> - **Original MIT-licensed Markdown checklists:** Zero copied government PDFs, scripts, or binaries. "
+            "Always verify the latest rules, rates, and guidance live on official `.gov.in` portals, `rbi.org.in`, `fbil.org.in`, `sbi.co.in`, and `icai.org` (or AD bank FX / exchange confirmations).\n\n"
         )
     human_header = (
         f"# {title} (All-in-One Browser AI File - Skill v{skill_version})\n\n"
@@ -430,8 +438,8 @@ def build_all_in_one_prompt(slug: str, skill_dir: Path, guide_path: Path) -> Pat
         + scope_line
         + verify_line
         + "> - **Use your data with caution:** Even temporary or private cloud AI chats keep short safety logs and carry no legal privilege in India. Mask sensitive IDs or passwords if preferred, and never upload edited copies or state files to `incometax.gov.in`.\n"
-        "> - **100% original MIT-licensed checklists:** Zero copied government PDFs. Always verify the latest rules live on official `.gov.in` and `rbi.org.in` portals.\n\n"
-        "=== AI INSTRUCTIONS START BELOW THIS LINE ===\n\n"
+        + source_line
+        + "=== AI INSTRUCTIONS START BELOW THIS LINE ===\n\n"
     )
     if "\u2014" in human_header or ";" in human_header:
         fail(f"Human header in {slug}-prompt.md contains an em dash or semicolon")

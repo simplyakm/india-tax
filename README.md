@@ -10,7 +10,7 @@ Free, plain-text AI skills for **non-audit Indian individual taxpayers** (salari
 | **`/fastds`** *(v1.0.0)* | **Foreign Assets & FAST-DS 2026 (deadline 31 Dec 2026):** Foreign RSUs/ESOPs, startup India flips, foreign bank/broker accounts, returning NRIs, Schedule FA + optional draft CSV, Form 67/44, Black Money Act, FAST-DS 2026, and FEMA | **[Read Guide](guides/fastds/)** · **[`fastds-skill.zip`](https://github.com/simplyakm/india-tax/releases/latest/download/fastds-skill.zip)** · **[`fastds-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/fastds-prompt.md)** |
 
 > [!IMPORTANT]
-> - **Free personal project, not professional advice:** Zero fees or affiliation with the Income Tax Department, CBDT, RBI, SEBI, or ICAI. The author is **not** a CA, Advocate, Tax Return Preparer (TRP), e-Return Intermediary (ERI), or SEBI adviser. Outputs are AI working notes only (no ITR JSON/XML, FAST-DS Form 1 upload files, portal automation, notice replies, or investment advice).
+> - **Free personal project, not professional advice:** Zero fees or affiliation with the Income Tax Department, CBDT, RBI, SEBI, or ICAI. The author is **not** a CA, Advocate, Tax Return Preparer (TRP), e-Return Intermediary (ERI), or SEBI adviser. These plain-text skills have no code or portal connectors and instruct the AI to produce working notes only (not ITR JSON/XML, FAST-DS Form 1 upload files, portal automation, notice replies, or investment advice).
 > - **Non-audit individuals only:** Excludes companies, LLPs, firms, HUFs, trusts, partners in audited firms, tax/statutory audits, and active statutory tax, BMA, FEMA, or ED notices.
 > - **Verify before filing & use data with caution:** AI makes mistakes, so verify every figure and filing directly on official portals and with a qualified CA or Advocate before filing or paying. The author collects zero personal data, though cloud AI keeps short safety logs and carries no legal privilege in India. See [`NOTICE.md`](NOTICE.md) and [`SECURITY.md`](SECURITY.md).
 
@@ -50,7 +50,7 @@ Download `itr-skill.zip` or `fastds-skill.zip` above. Attach your personal tax f
 
 ### Option 3: Attach 1 File (Most reliable no-install option)
 
-1. Download **[`itr-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/itr-prompt.md)** (~107 KB) or **[`fastds-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/fastds-prompt.md)** (~104 KB).
+1. Download **[`itr-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/itr-prompt.md)** (~108 KB) or **[`fastds-prompt.md`](https://github.com/simplyakm/india-tax/releases/latest/download/fastds-prompt.md)** (~105 KB).
 2. Open a fresh temporary/private chat (Reasoning/Thinking model, web search on), **attach the file** (do not copy-paste it, rename `.md` to `.txt` if rejected), and send:
 
 ```text
@@ -73,12 +73,12 @@ Go straight to a practising CA or Advocate if any of these apply:
 <details>
 <summary><strong>How rules stay up to date & file integrity (SHA-256)</strong></summary>
 
-- **Zero copied government PDFs:** Every downloadable file (`*-skill.zip` and `*-prompt.md`) contains 100% original MIT-licensed plain Markdown (zero scripts, zero binaries).
-- **Live official verification:** Each skill checks official `.gov.in` and `rbi.org.in` portals live for enacted rules, newer circulars, or deadline changes. If a government site blocks access or web search is off, the AI stops guessing, says what failed, and gives exact links for the 1 to 3 PDFs needed.
+- **Zero copied government PDFs or code:** Every downloadable skill package (`*-skill.zip` and `*-prompt.md`) contains only original MIT-licensed plain-text Markdown (zero scripts, zero binaries, zero reproduced government PDFs). Plain-text `SHA256SUMS.txt` and the repository packager (`scripts/build_releases.py`) sit outside the skill packages.
+- **Guided live official checks:** Each skill instructs the AI (when web search is on) to check official `.gov.in` portals plus prescribed rate and guidance sources (`rbi.org.in`, `fbil.org.in`, `sbi.co.in`, `icai.org`) live for enacted rules, newer circulars, FX rates, or deadline changes (`/itr` looks up each year's slabs and limits live with zero hardcoded rates, while `/fastds` checks post-30-Dec-2026 updates, historical FX, and 31 Mar 2026 foreign exchange quotes on top of its 30 Dec 2026 baseline). If web search is off or a site blocks access, the skill instructs the AI to flag missing rules as unverified instead of guessing, explain what failed, and provide official portal links and steps (plus direct links where available in `/fastds`) for the 1 to 3 official PDFs, bank FX proofs, exchange quotes, or blank CSV templates needed. Because AI models can still make mistakes or miss instructions, always verify outputs yourself.
 - **Checksum verification:** Verify downloads against `SHA256SUMS.txt` on the latest GitHub Release.
 
 </details>
 
 ---
 
-**License & Privacy:** 100% original MIT-licensed work ([`LICENSE`](LICENSE), [`NOTICE.md`](NOTICE.md)). GitHub Issues, Discussions, and Wiki are turned off so nobody accidentally posts PAN, ITR, or bank details in public ([`SECURITY.md`](SECURITY.md)). More non-audit Indian tax skills can be added under `skills/<name>/` and `guides/<name>/` using the same layout.
+**License & Privacy:** Original MIT-licensed work ([`LICENSE`](LICENSE), [`NOTICE.md`](NOTICE.md)). GitHub Issues, Discussions, and Wiki are turned off so nobody accidentally posts PAN, ITR, or bank details in public ([`SECURITY.md`](SECURITY.md)). More non-audit Indian tax skills can be added under `skills/<name>/` and `guides/<name>/` using the same layout.

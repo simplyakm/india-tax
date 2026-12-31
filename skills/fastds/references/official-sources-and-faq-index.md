@@ -1,7 +1,7 @@
 # Official Government Sources, Track Routing, FAQ Index, Critic Gate & Schedule FA CSV Protocol
 
 **Verified as of:** 30 December 2026  
-**Purpose:** Original MIT-licensed lookup map, runtime cache protocol, silent holistic critic gate, and latest-UI / Draft Schedule FA CSV protocol (zero copied Government text). Use this file to fetch or request **only** the official `.gov.in` / `rbi.org.in` documents required for the taxpayer's active tracks.
+**Purpose:** Original MIT-licensed lookup map, runtime cache protocol, silent holistic critic gate, and latest-UI / Draft Schedule FA CSV protocol (zero copied Government text). Use this file to fetch or request **only** the official `.gov.in` / `rbi.org.in` / `fbil.org.in` / `sbi.co.in` documents and exchange/bank proofs required for the taxpayer's active tracks.
 
 ---
 
@@ -10,7 +10,7 @@
 | Active Track (Post-Phase 0) | Verify / Ask User For ONLY These Docs (1-3 max) | Do NOT Fetch or Ask For |
 |---|---|---|
 | **AY 2026-27 Schedule FA + Form 67 ONLY** *(no past omissions)* | `FX-SBI-TTBR` (exact Schedule FA event dates & `Rule 115`/`26`/`128` income/FTC dates) and `ITA-2025-RULES` *(only if TY 2026-27 Form 44 prep)* | **NEVER** ask for Notification 114/2026, FAST-DS FAQs, or ITNS 289 FAQs |
-| **FAST-DS 2026 Form 1 Eligibility / Valuation / Filing** *(ONLY after ITRs/facts confirm prior-year omissions)* | 1. `FASTDS-NOTIF-114`<br>2. `FASTDS-FAQ-1` (Q1-Q50)<br>3. `FASTDS-FAQ-2` (Q51-Q93) + check for any newer extension/FAQ | Do NOT pre-fetch before ITRs confirm past omissions. Skip `ITNS-289-FAQ` until Form 2 payment stage. Skip RBI compounding unless FEMA track is Yes |
+| **FAST-DS 2026 Form 1 Eligibility / Valuation / Filing** *(ONLY after ITRs/facts confirm prior-year omissions)* | 1. `FASTDS-NOTIF-114`<br>2. `FASTDS-FAQ-1` (Q1-Q50)<br>3. `FASTDS-FAQ-2` (Q51-Q93) + `MKT-EXCH-31MAR26` *(if quoted foreign shares need 31 Mar 2026 quotes)* + check for any newer extension/FAQ | Do NOT pre-fetch before ITRs confirm past omissions. Skip `ITNS-289-FAQ` until Form 2 payment stage. Skip RBI compounding unless FEMA track is Yes |
 | **FAST-DS Post-Form-1 (Form 2 / ITNS 289 / Form 3 / Form 4)** | 1. `ITNS-289-FAQ` (Q1-Q15)<br>2. `FASTDS-FAQ-2` *(only if Form 2 grievance Q91 or pending BMA Q89)* | Skip `FASTDS-FAQ-1` unless disputing valuation |
 | **Foreign Income / CG / Reverse-Flip ESOPs** | `FX-SBI-TTBR` + `CBDT-CII` (Notif. 70/2025 = `376`, Notif. 85/2026 = `384`) | Skip FAST-DS PDFs unless prior-year ROR omissions exist |
 | **FEMA / Returning NRI / LRS / Compounding** | 1. `RBI-OI-MD` (Overseas Investment MD)<br>2. `RBI-LRS-9R` (LRS MD + FEMA 9(R) 180-day rule)<br>3. `RBI-COMP-MD` *(only if contravention exists -> PRAVAAH)* | Skip FAST-DS PDFs unless Schedule FA / tax omissions exist |
@@ -18,20 +18,22 @@
 
 ---
 
-## 2. Official Download Cheat Sheet (Direct URL + Click-by-Click Fallback)
+## 2. Official Download & Proof Cheat Sheet (Verified URLs, Portal Click Paths & Fallbacks)
 
 If automated web fetch hits HTTP 403/WAF, fails to parse a PDF, or web access is disabled, **stop guessing immediately** and give the user **only** the relevant 1-3 items below:
 
-| Doc ID | Official Document | Direct Official URL & Click-by-Click Portal Path |
+| Doc ID | Official Document / Rate Proof | Official URL / Click-by-Click Portal Path & Fallback |
 |---|---|---|
-| **`FASTDS-NOTIF-114`** | CBDT Notification No. 114/2026 (*FAST-DS Rules, 2026*, G.S.R. 732(E), 14 Aug 2026) | `https://www.incometaxindia.gov.in/documents/d/guest/notification-no-114-2026-pdf`<br>*Portal path:* `incometaxindia.gov.in` -> **Tax Laws & Rules** -> **Notifications** -> Year `2026` -> Search `114/2026` *(alt: `egazette.gov.in` -> Search `G.S.R. 732(E)` / `14-08-2026`)* |
-| **`FASTDS-FAQ-1`** | CBDT FAST-DS Taxpayer FAQs (Q1-Q50, 13 Aug 2026) | `https://www.incometaxindia.gov.in/documents/81799/15520974/FAST-DS-FAQs.pdf`<br>*Portal path:* `incometaxindia.gov.in` -> Search `FAST-DS FAQs` -> Download *FAQs on FAST-DS, 2026* PDF |
-| **`FASTDS-FAQ-2`** | CBDT Supplementary FAQs on FAST-DS (Q51-Q93, 20 Nov 2026) | `https://www.incometaxindia.gov.in/documents/d/guest/supplementary-faqs-fast-ds-pdf`<br>*Portal path:* `incometaxindia.gov.in` -> **Latest News / Search** -> `Supplementary FAQs FAST-DS` *(also check **Latest News** for any post-20-Nov-2026 extension/FAQ)* |
-| **`ITNS-289-FAQ`** | e-Filing Portal ITNS 289 e-Pay Tax FAQs (Q1-Q15) | `https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/foreign-assets-small-taxpayers-disclosure-scheme-2026`<br>*Portal path:* `incometax.gov.in` -> **Help** -> **All Topics** -> **e-Filing Services** -> **Foreign Assets of Small Taxpayers Disclosure Scheme 2026** *(use Browser Print -> Save as PDF to attach in chat)* |
-| **`ITA-2025-RULES`** | Income-tax Rules, 2026 (Notif. 22/2026, Forms 26, 40, 44, 45, 48, 67, 122, 146) | `incometaxindia.gov.in` -> **Tax Laws & Rules** -> **Rules / Notifications (2026)** -> `Income-tax Rules, 2026` |
-| **`FX-RBI-REF`** | RBI / FBIL Reference Rates (FAST-DS 30 Mar 2026 USD = INR 94.6543) | `rbi.org.in` -> **Database / Reference Rate Archive** *(or `fbil.org.in` -> Reference Rates)* |
-| **`FX-SBI-TTBR`** | SBI TT Buying Rate (Schedule FA / Rule 115 / Rule 26) | `sbi.co.in` -> **Forex Card Rates** *(public page keeps recent days only. For historical FY dates, confirm via AD bank or historical SBI TTBR sheet, or tag `Provisional Proxy - CA must verify`)* |
-| **`RBI-OI-MD` / `RBI-LRS-9R` / `RBI-COMP-MD`** | RBI FEMA Master Directions (Overseas Investment, LRS, FEMA 9(R), Compounding / PRAVAAH) | `rbi.org.in` -> **Notifications** -> **Master Directions** -> **Foreign Exchange Management** (`Overseas Investment`, `Liberalised Remittance Scheme`, `Compounding of Contraventions`) & `pravaah.rbi.org.in` |
+| **`FASTDS-NOTIF-114`** | CBDT Notification No. 114/2026 (*FAST-DS Rules, 2026*, G.S.R. 732(E), 14 Aug 2026) | `https://www.incometaxindia.gov.in/documents/d/guest/notification-no-114-2026-pdf`<br>*Portal path:* `https://www.incometaxindia.gov.in` -> **Tax Laws & Rules** -> **Notifications** -> Year `2026` -> Search `114/2026` *(alt: `https://egazette.gov.in` -> Search `G.S.R. 732(E)` / `14-08-2026`)* |
+| **`FASTDS-FAQ-1`** | CBDT FAST-DS Taxpayer FAQs (Q1-Q50, 13 Aug 2026) | `https://www.incometaxindia.gov.in/documents/81799/15520974/FAST-DS-FAQs.pdf`<br>*Portal path:* `https://www.incometaxindia.gov.in` -> Search `FAST-DS FAQs` -> Download *FAQs on FAST-DS, 2026* PDF |
+| **`FASTDS-FAQ-2`** | CBDT Supplementary FAQs on FAST-DS (Q51-Q93, 20 Nov 2026) | `https://www.incometaxindia.gov.in/documents/d/guest/supplementary-faqs-fast-ds-pdf`<br>*Portal path:* `https://www.incometaxindia.gov.in` -> **Latest News / Search** -> `Supplementary FAQs FAST-DS` *(also check **Latest News** for any post-20-Nov-2026 extension/FAQ)* |
+| **`ITNS-289-FAQ`** | e-Filing Portal ITNS 289 e-Pay Tax FAQs (Q1-Q15, HTML help page) | `https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/foreign-assets-small-taxpayers-disclosure-scheme-2026`<br>*Portal path:* `https://www.incometax.gov.in` -> **Help** -> **All Topics** -> **e-Filing Services** -> **Foreign Assets of Small Taxpayers Disclosure Scheme 2026** *(use Browser Print -> Save as PDF to attach in chat)* |
+| **`CBDT-CII`** | CBDT Cost Inflation Index Notifications (Notif. 70/2025 FY 2025-26 = `376`, Notif. 85/2026 TY 2026-27 = `384`) | `https://www.incometaxindia.gov.in` -> **Tax Laws & Rules** -> **Notifications** -> Search `Cost Inflation Index` (`70/2025` or `85/2026`) *(alt: `https://egazette.gov.in`)* |
+| **`ITA-2025-RULES`** | Income-tax Rules, 2026 (Notif. 22/2026, Forms 26, 40, 44, 45, 48, 67, 122, 146) | `https://www.incometaxindia.gov.in` -> **Tax Laws & Rules** -> **Rules / Notifications (2026)** -> `Income-tax Rules, 2026` |
+| **`FX-RBI-REF`** | RBI / FBIL Reference Rates (FAST-DS 30 Mar 2026 USD = INR 94.6543) | `https://www.rbi.org.in` -> **Database / Reference Rate Archive** *(or `https://www.fbil.org.in` -> Reference Rates)* |
+| **`FX-SBI-TTBR`** | SBI TT Buying Rate (Schedule FA / Rule 115 / Rule 26) | `https://sbi.co.in` -> **Forex Card Rates** *(public page keeps recent days only. For historical FY/CY dates, confirm via AD bank confirmation, employer payroll FX sheet, or official SBI TTBR archive, or tag `Provisional Proxy - CA must verify`)* |
+| **`MKT-EXCH-31MAR26`** | 31 Mar 2026 Quoted Foreign Share High/Low Prices (`Rule 3(1)(c)(i)`) | Recognised foreign stock exchange historical quote or broker historical price statement for **31 Mar 2026** (or nearest preceding trading day) showing exact trading `Low` and `High` *(not a `.gov.in` PDF)* |
+| **`RBI-OI-MD` / `RBI-LRS-9R` / `RBI-COMP-MD`** | RBI FEMA Master Directions (Overseas Investment, LRS, FEMA 9(R), Compounding / PRAVAAH) | `https://www.rbi.org.in` -> **Notifications** -> **Master Directions** -> **Foreign Exchange Management** (`Overseas Investment`, `Liberalised Remittance Scheme`, `Compounding of Contraventions`) & `https://pravaah.rbi.org.in` |
 
 ---
 
@@ -61,7 +63,7 @@ If automated web fetch hits HTTP 403/WAF, fails to parse a PDF, or web access is
     ```
   - Store **compact verified clauses** (never raw 200 KB dumps): Doc ID, official URL, `Verified On: YYYY-MM-DD`, retrieval method (`web_search` / `direct_fetch` / `user_supplied_pdf`), and exact active-track clauses (separating any errata notes like `CII = 376 vs. 380` in `[Analysis Note]` lines).
   - **Freshness TTL:** Reuse within the same date (`Verified On == today`). On a later date (or before 31 Dec 2026 / 31 Mar 2027), run 1 quick search for newer circulars/extensions before reusing.
-- **Chat-Only Mode:** User attaches the 1-3 downloaded official PDFs **once**, and you log `Official Docs Loaded: [DOC_ID (user PDF, YYYY-MM-DD)]` inside `Review State Snapshot` so you never ask for re-uploads.
+- **Chat-Only Mode:** User attaches the 1-3 downloaded official PDFs, printed HTML pages, or bank FX / exchange proofs **once**, and you log `Official Docs Loaded: [DOC_ID (user proof, YYYY-MM-DD)]` inside `Review State Snapshot` so you never ask for re-uploads.
 
 ---
 
