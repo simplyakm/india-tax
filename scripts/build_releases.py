@@ -275,8 +275,8 @@ def validate_skill(skill_dir: Path) -> tuple[str, list[Path], Path]:
         if re.search(pat, persona_line, flags=re.IGNORECASE):
             fail(f"Anti-timidity check failed: Sentence 1 of {skill_md.relative_to(ROOT)} matched {pat!r}")
 
-    if "\u2014" in text:
-        fail(f"Em dash (—) found in {skill_md.relative_to(ROOT)} (prevents LLM style mirroring)")
+    if "\u2014" in text or "\u2013" in text:
+        fail(f"Em or en dash found in {skill_md.relative_to(ROOT)} (prevents LLM style mirroring)")
     if ";" in text:
         fail(f"Semicolon (;) found in {skill_md.relative_to(ROOT)} (prevents LLM style mirroring)")
 
@@ -291,8 +291,8 @@ def validate_skill(skill_dir: Path) -> tuple[str, list[Path], Path]:
                 fail(f"{p.relative_to(ROOT)} is {b} bytes (limit {MAX_REF_BYTES})")
             if ln > MAX_REF_LINES:
                 fail(f"{p.relative_to(ROOT)} is {ln} lines (limit {MAX_REF_LINES})")
-            if "\u2014" in content:
-                fail(f"Em dash (—) found in {p.relative_to(ROOT)} (prevents LLM style mirroring)")
+            if "\u2014" in content or "\u2013" in content:
+                fail(f"Em or en dash found in {p.relative_to(ROOT)} (prevents LLM style mirroring)")
             if ";" in content:
                 fail(f"Semicolon (;) found in {p.relative_to(ROOT)} (prevents LLM style mirroring)")
             if p.name == "legal-notice-and-disclaimer.md":
@@ -306,8 +306,8 @@ def validate_skill(skill_dir: Path) -> tuple[str, list[Path], Path]:
             if slug == "itr":
                 if re.search(r"\bRule\s+1\.5\b|\bRule\s+4\.2\b", content):
                     fail(f"Stale 'Rule 1.5 / 4.2' cross-ref found in {p.relative_to(ROOT)}")
-                if re.search(r"\bForm\s+16\b|\bForm\s+67\b|\bITR-[1-7]\b", content):
-                    fail(f"Hardcoded Act-specific form number found in evergreen /itr file: {p.relative_to(ROOT)}")
+                if re.search(r"\bForm\s+16\b|\bForm\s+67\b|\bITR-[1-7]\b|\b143\(1\)", content):
+                    fail(f"Hardcoded Act-specific form or section number found in /itr reference: {p.relative_to(ROOT)}")
             print(f"OK {p.relative_to(ROOT)} ({b} bytes, {ln} lines)")
 
         for pattern in FORBIDDEN_IN_SKILL:
@@ -319,7 +319,7 @@ def validate_skill(skill_dir: Path) -> tuple[str, list[Path], Path]:
         for pattern in FORBIDDEN_GOV_DUMPS:
             if re.search(pattern, content, flags=re.IGNORECASE):
                 fail(f"Stale/forbidden Government dump pointer {pattern!r} found in {p.relative_to(ROOT)}")
-        if slug == "itr" and re.search(r"\bfastds\b|fast-ds|itns\s*289|114/2026", content, flags=re.IGNORECASE):
+        if slug == "itr" and re.search(r"\bfastds\b|fast-ds|itns\s*289|114/2026|169/2026", content, flags=re.IGNORECASE):
             fail(f"Standalone /itr skill must not reference /fastds: {p.relative_to(ROOT)}")
 
     guide_text = guide_path.read_text(encoding="utf-8")
@@ -329,7 +329,7 @@ def validate_skill(skill_dir: Path) -> tuple[str, list[Path], Path]:
     for pattern in FORBIDDEN_GOV_DUMPS:
         if re.search(pattern, guide_text, flags=re.IGNORECASE):
             fail(f"Stale/forbidden Government dump pointer {pattern!r} found in {guide_path.relative_to(ROOT)}")
-    if slug == "itr" and re.search(r"\bfastds\b|fast-ds|itns\s*289|114/2026", guide_text, flags=re.IGNORECASE):
+    if slug == "itr" and re.search(r"\bfastds\b|fast-ds|itns\s*289|114/2026|169/2026", guide_text, flags=re.IGNORECASE):
         fail(f"Standalone /itr guide must not reference /fastds: {guide_path.relative_to(ROOT)}")
 
     print(f"OK [{slug}] company-name, copyright, zero-gov-dump & anti-timidity scans clean")
@@ -356,8 +356,8 @@ def extract_guide_title(guide_path: Path, fallback: str) -> str:
 
 def validate_human_doc_style(path: Path) -> None:
     text = path.read_text(encoding="utf-8")
-    if "\u2014" in text:
-        fail(f"Em dash (—) found in human-facing doc {path.relative_to(ROOT)}")
+    if "\u2014" in text or "\u2013" in text:
+        fail(f"Em or en dash found in human-facing doc {path.relative_to(ROOT)}")
     if ";" in text:
         fail(f"Semicolon (;) found in human-facing doc {path.relative_to(ROOT)}")
 
@@ -368,7 +368,14 @@ def validate_root_docs() -> None:
         if not p.exists():
             fail(f"Missing required root doc: {name}")
         validate_human_doc_style(p)
-    print("OK root docs (README.md, NOTICE.md, SECURITY.md) style clean (no em dashes or semicolons)")
+        text = p.read_text(encoding="utf-8")
+        for pattern in FORBIDDEN_IN_GUIDE:
+            if re.search(pattern, text, flags=re.IGNORECASE):
+                fail(f"Forbidden company/publisher pattern {pattern!r} found in {name}")
+        for pattern in FORBIDDEN_GOV_DUMPS:
+            if re.search(pattern, text, flags=re.IGNORECASE):
+                fail(f"Stale/forbidden Government dump pointer {pattern!r} found in {name}")
+    print("OK root docs (README.md, NOTICE.md, SECURITY.md) style & brand scans clean")
 
 
 def build_all_in_one_prompt(slug: str, skill_dir: Path, guide_path: Path) -> Path:
@@ -407,8 +414,8 @@ def build_all_in_one_prompt(slug: str, skill_dir: Path, guide_path: Path) -> Pat
             "skip decision, and irreversible filing (`FAST-DS Form 1` / `ITNS 289`) with a qualified CA or Advocate before filing, paying, or skipping any deadline.\n"
         )
         source_line = (
-            "> - **Original MIT-licensed Markdown checklists:** Zero copied government PDFs, scripts, or binaries. "
-            "Always verify the latest rules and rates live on official `.gov.in` portals, `rbi.org.in`, `fbil.org.in`, and `sbi.co.in` (or AD bank FX / exchange confirmations).\n\n"
+            "> - **Original MIT-licensed Markdown checklists:** Zero copied government PDFs, bundled scripts, or binaries. "
+            "Always verify the latest rules and rates live on official `.gov.in` portals, `rbi.org.in`, `fbil.org.in`, and `sbi.co.in` (or AD bank FX / employer payroll FX sheets).\n\n"
         )
     else:
         scope_line = (
@@ -425,24 +432,24 @@ def build_all_in_one_prompt(slug: str, skill_dir: Path, guide_path: Path) -> Pat
             "AI is not a tax expert and can make mistakes. Verify every figure, rule, skip decision, and filing directly on the official Income Tax portal/utility and with a qualified CA, tax practitioner, or Advocate before filing, paying, or skipping any deadline.\n"
         )
         source_line = (
-            "> - **Original MIT-licensed Markdown checklists:** Zero copied government PDFs, scripts, or binaries. "
-            "Always verify the latest rules, rates, and guidance live on official `.gov.in` portals, `rbi.org.in`, `fbil.org.in`, `sbi.co.in`, and `icai.org` (or AD bank FX / exchange confirmations).\n\n"
+            "> - **Original MIT-licensed Markdown checklists:** Zero copied government PDFs, bundled scripts, or binaries. "
+            "Always verify the latest rules, rates, and guidance live on official `.gov.in` portals, `rbi.org.in`, `fbil.org.in`, `sbi.co.in`, and `icai.org` (F&O/business turnover only).\n\n"
         )
     human_header = (
         f"# {title} (All-in-One Browser AI File - Skill v{skill_version})\n\n"
         "> **READ BEFORE USE (Human Notice):**\n"
-        "> - **How to use:** Open a fresh temporary/private chat (Reasoning/Thinking model, web search and code on if available), **attach this single file** (do not copy-paste it, and rename to "
-        f"`{slug}-prompt.txt` if `.md` uploads are rejected), and send: `Follow the attached {slug}-prompt.md and start.`\n"
+        "> - **How to use:** Open a fresh temporary/private chat (Reasoning/Thinking model, web search on, and code execution on if available), **attach this single file** (do not copy-paste it, rename to "
+        f"`{slug}-prompt.txt` if `.md` uploads are rejected), and send: `Follow the attached file and start.`\n"
         "> - **Free personal project (INR 0) under MIT License (AS IS):** Not affiliated with ITD, CBDT, RBI, SEBI, or ICAI. "
         "The author is not a Chartered Accountant (CA), Advocate, TRP, ERI, or SEBI-registered IA or RA.\n"
         + scope_line
         + verify_line
-        + "> - **Use your data with caution:** Even temporary or private cloud AI chats keep short safety logs and carry no legal privilege in India. Mask sensitive IDs or passwords if preferred, and never upload edited copies or state files to `incometax.gov.in`.\n"
+        + "> - **Use your data with caution:** This repo collects zero data, but the AI app you use sees whatever you upload (consumer defaults may keep or train on chats unless you turn off history/training or use a temporary chat, and AI chats carry no legal privilege in India). Mask sensitive IDs or passwords if preferred, and never upload edited copies or AI scratch files to `incometax.gov.in`.\n"
         + source_line
         + "=== AI INSTRUCTIONS START BELOW THIS LINE ===\n\n"
     )
-    if "\u2014" in human_header or ";" in human_header:
-        fail(f"Human header in {slug}-prompt.md contains an em dash or semicolon")
+    if "\u2014" in human_header or "\u2013" in human_header or ";" in human_header:
+        fail(f"Human header in {slug}-prompt.md contains an em/en dash or semicolon")
 
     parts = [human_header + body]
     if ordered:
@@ -455,19 +462,20 @@ def build_all_in_one_prompt(slug: str, skill_dir: Path, guide_path: Path) -> Pat
     end_marker = f"END OF {slug.upper()}-PROMPT.MD: ALL {len(ordered)} BUNDLED REFERENCES PRESENT"
     if slug == "fastds":
         start_step = (
-            "Otherwise run Sec 3.0 Date Gate first (ask today's date alone if unknown, or show the brief post-31-Dec closed-window banner above Check 1 if unextended), "
-            "then start Turn 1 by asking ONLY Check 1, strictly one question at a time (one 1-line verification footer at the bottom).\n"
+            "Otherwise check for a pasted Saved Progress Note (or existing local progress file) to offer Resume vs Start Fresh, "
+            "run Sec 3.0 Date Gate (FAST-DS Form 1 extended to 31 Jan 2027 per CBDT Notif. 169/2026, AY 2026-27 belated/free revised ITR cutoff 31 Dec 2026), "
+            "and start Turn 1 by asking ONLY Check 1, strictly one question at a time (end normal Turn-1 intake with the short 1-line companion note, or the full Mode 3 footer on any stop/error).\n"
         )
     else:
         start_step = (
-            "Otherwise start Turn 1 now by asking ONLY Check 1, strictly one question at a time "
-            "(one 1-line verification footer at the bottom).\n"
+            "Otherwise check for a pasted Saved Progress Note (or existing local progress file) to offer Resume vs Start Fresh, "
+            "and start Turn 1 by asking ONLY Check 1, strictly one question at a time (end normal Turn-1 intake with the short 1-line companion note, or the full Mode 3 footer on any stop/error).\n"
         )
     parts.append(
         f"\n\n<!-- {end_marker} -->\n\n"
         "=== START NOW ===\n"
         f"First verify internally that the end marker `{end_marker}` and all {len(ordered)} bundled reference sections above are readable. "
-        f"If this file was truncated or any reference section is unreadable, STOP immediately, explain clearly to the user which part was cut off, ask them to re-attach (do not copy-paste) `{slug}-prompt.md` (or rename it to `{slug}-prompt.txt`) from https://github.com/simplyakm/india-tax/releases/latest, or if this chat still cuts off long files, install `{slug}-skill.zip` in Skills/Plugins settings and start a fresh chat with `/{slug}` (and end with the exact 1-line verification footer). "
+        f"If this file was truncated or any reference section is unreadable, STOP immediately, explain clearly to the user which part was cut off, ask them to re-attach (do not copy-paste) `{slug}-prompt.md` (or rename it to `{slug}-prompt.txt`) from https://github.com/simplyakm/india-tax/releases/latest, or if this chat still cuts off long files, install `{slug}-skill.zip` in Skills/Plugins settings and start a fresh chat with `/{slug}` (and end with the exact full Mode 3 verification footer). "
         + start_step
     )
     out = DIST_DIR / f"{slug}-prompt.md"

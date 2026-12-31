@@ -1,6 +1,6 @@
-# Evergreen Rules: Domestic Capital Gains, Property Exemptions & Crypto / VDAs
+# Domestic Capital Gains, Property Exemptions & Crypto / VDAs
 
-**Evergreen Reference (Zero Hardcoded Yearly Rates, CII Integers, or Act-Specific Section/Form Numbers):** Always verify live Tier 1 official rules for the user's chosen 12-month period (`official-sources-and-runtime-rules.md` Sec 1-2) before calculating tax. **SEBI Boundary:** Tax computation and reporting mechanics ONLY - NEVER suggest buying, selling, holding, tax-loss harvesting trades, specific securities, funds, or brokers.
+**Live-Lookup Reference (No Yearly Tax Rates, CII Integers, or Act-Specific Section/Form Numbers Hardcoded):** Always verify live Tier 1 official rules for the user's chosen 12-month period (`official-sources-and-runtime-rules.md` Sec 1 to 2) before calculating tax. **SEBI Boundary:** Tax computation and reporting mechanics ONLY - NEVER suggest buying, selling, holding, tax-loss harvesting trades, specific securities, funds, or brokers.
 
 ---
 
@@ -39,7 +39,7 @@
 - **Flat-Rate vs. Indexed Tax Option (Verify Live Eligibility & Unindexed Base Traps):**
   - Check live eligibility for any statutory choice between a lower flat long-term rate (without indexation) vs. a higher indexed rate (based on residency status, acquisition date, and transfer date).
   - Verify live **official notified CII** for acquisition and transfer years (from Tier 1 CBDT notification, never from memory), base-year FMV cap (capped at stamp-duty value on the statutory base date where applicable), whether the option acts purely as a **tax cap** (cannot generate or increase a capital loss), and exact display mechanics on the live ITR schedule.
-  - **CRITICAL Unindexed Base Traps (Where Indexation Applies Only as a Tax Cap):** (a) **Reinvestment exemptions & CGAS:** Full reinvestment exemption requires reinvesting the **unindexed** capital gain (NOT the lower indexed figure - on partial reinvestment, check live official utility / CA view on how any residual tax cap applies), and (b) **Total Income base:** The **unindexed** capital gain enters Total Income for **surcharge slab tiers, Schedule AL threshold, and rebate eligibility ceilings**, even when actual tax is capped using the indexed calculation.
+  - **Unindexed Base Traps (Where Live Law Makes Indexation Apply Only as a Tax Cap - verify exact rules for older years):** (a) **Reinvestment exemptions & CGAS:** Full reinvestment exemption requires reinvesting the **unindexed** capital gain (NOT the lower indexed figure - on partial reinvestment, check live official utility / CA view on how any residual tax cap applies), and (b) **Total Income base:** The **unindexed** capital gain enters Total Income for **surcharge slab tiers, Schedule AL threshold, and rebate eligibility ceilings**, even when actual tax is capped using the indexed calculation.
 - **Consideration, Costs & Stamp-Duty Rules (Seller AND Buyer Sides):**
   - Check live **stamp-duty valuation tolerance band** and the **agreement-date rule** (requiring non-cash part-payment on or before the agreement date to lock stamp-duty value to agreement date instead of registration date).
   - **Buyer-Side Below-SDV Deemed Income:** Also check if the taxpayer **bought** immovable property below stamp-duty value beyond the live tolerance band (applying the same agreement-date non-cash part-payment rule - the difference is taxable under Other Sources and steps up cost of acquisition for future sale).

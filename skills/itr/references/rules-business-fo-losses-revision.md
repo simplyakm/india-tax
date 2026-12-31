@@ -1,13 +1,13 @@
-# Evergreen Rules: Business/F&O/Intraday Screen, Agriculture, Losses, Credits & Checking/Revising ITRs
+# Business/F&O/Intraday Screen, Agriculture, Brought-Forward Losses & Checking/Revising ITRs
 
-**Evergreen Reference (Zero Hardcoded Yearly Rates, Thresholds, or Act-Specific Section/Form Numbers):** Always verify live Tier 1 official rules for the user's chosen 12-month period (`official-sources-and-runtime-rules.md` Sec 1-2) before computing totals.
+**Live-Lookup Reference (No Yearly Tax Slabs, Rates, CII Numbers, or Act-Specific Section/Form Numbers Hardcoded):** Always verify live Tier 1 official rules and thresholds for the user's chosen 12-month period (`official-sources-and-runtime-rules.md` Sec 1 to 2) before computing totals.
 
 ---
 
 ## 1. Track 8 - Intraday Equity, F&O & Side Business / Freelance (Screen Non-Audit FIRST!)
 
 ### Step 1 - Mandatory Non-Audit Screen (BEFORE Any Business Working Notes)
-Whenever intraday equity, F&O trading, freelancing, consulting, creator income, or any side business surfaces (from Checks 1-4, annual portal tax statements, broker P&L, or uploaded ITRs), capture the target 12-month period (Check 2) and run this screen **FIRST**:
+Whenever intraday equity, F&O trading, freelancing, consulting, creator income, or any side business surfaces (from Checks 1 to 4, annual portal tax statements, broker P&L, or uploaded ITRs), capture the target 12-month period (Check 2) and run this screen **FIRST**:
 1. **Verify Live Tier 1 Audit Thresholds:** Check live statutory audit thresholds under the governing Act for business turnover, enhanced digital-transaction turnover (checking **both** aggregate total receipts AND aggregate total payments cash caps - noting the denominator includes **capital receipts and capital payments** such as loans received/repaid, capital introduced/withdrawn, and asset purchases, and **non-account-payee cheques/drafts count as cash**), and notified profession gross receipts.
 2. **Compute Turnover Strictly Per Latest ICAI Guidance Note:**
    - **Intraday equity & F&O:** Aggregate absolute (positive + negative) scrip/contract differences per the latest ICAI Guidance Note on Tax Audit (verify live treatment of option sale premium so it is counted ONLY if not already embedded in net trade-level P&L, plus reverse-trade differences).
@@ -35,26 +35,19 @@ Proceed ONLY once non-audit status is verified:
 - **Live Threshold & Partial Integration:**
   - Verify live agriculture-income threshold affecting candidate ITR form eligibility.
   - Check live **partial integration** conditions (net agriculture income above the live trigger AND non-agricultural taxable income exceeding the basic exemption limit), verifying exact mechanics: exclude special-rate incomes from the slab integration step, check rebate interaction carefully against the live official portal utility, and confirm surcharge treatment.
-- **High-Income Land Disclosures & PII Masking:** Check live threshold requiring landholding disclosures in the agriculture schedule, while strictly masking PII (village, district, PIN, survey/measurement identifiers) in chat and `itr_review_state.md` per `SKILL.md` Sec 4.2.
+- **High-Income Land Disclosures & PII Masking:** Check live threshold requiring landholding disclosures in the agriculture schedule, while strictly masking PII (village, district, PIN, survey/measurement identifiers) in chat and saved progress per `SKILL.md` Sec 4.2.
 
 ---
 
-## 3. Track 12 - Losses, Schedule AL, Directorship, Banks, Credits, Rounding & Interest
+## 3. Track 12 - Brought-Forward Losses & Set-Off Order
+
+*(Universal domestic bank accounts, Schedule AL, directorships, tax-credit tie-out, statutory rounding, and advance-tax/late interest rules live in always-loaded `rules-audit-gate-and-core.md` Sec 6 so every fresh and revised return applies them.)*
 
 - **Brought-Forward Losses, Evidentiary Hierarchy & Set-Off Order:**
   - Reconcile brought-forward losses directly from **prior-year filed ITR PDFs + Acknowledgements + CPC processing intimations** (private IT computation sheets help trace breakups, but **filed ITR PDF + Ack + CPC intimation prevail** for statutory continuity).
   - **Timely-Filing Carve-Out:** Confirm prior-year returns carrying forward **business, speculative, capital, or race-horse losses** were filed on or before the live original due date. By contrast, **House Property loss and unabsorbed depreciation CAN be carried forward even on a belated return** (verify live statutory wording).
   - Apply **mandatory** (non-optional) current-year intra-head and inter-head loss set-off rules, live carry-forward periods (noting the shorter carry-forward window for speculative losses), and regime restrictions on house-property or specified losses.
   - Verify the **live loss set-off order relative to capital-gains exemptions** (e.g., whether capital losses are set off before or after claiming reinvestment exemptions or annual LTCG exemption).
-- **Assets & Liabilities (Schedule AL) & Directorships:**
-  - Check live total-income threshold triggering **Schedule AL** (reported at **cost**, not market value, together with corresponding liabilities - confirm whether foreign assets disclosed in Schedule FA must also appear in Schedule AL). Note that **for NRIs and RNORs, Schedule AL covers Indian assets only** (global assets apply to RORs).
-  - Check company directorship disclosures (mask DIN in chat/state per `SKILL.md` Sec 4.2).
-- **Domestic Bank Accounts & Tax Credits:**
-  - List **all** active/non-dormant domestic bank accounts held at any time during the period (masked to last 4 digits in chat/state), noting which single account is **prevalidated** for tax refunds (never nominate CGAS).
-  - Reconcile every TDS, TCS, advance-tax, and self-assessment tax (SAT) challan via 3-way tie-out (source certificates vs. annual portal tax credit statements vs. return/draft, masking challan CIN/Ack to last 4 digits). Note that **cash-withdrawal TDS credit is a tax credit ONLY, NOT taxable income**.
-- **Rounding, Interest & Fees:**
-  - Apply live statutory rounding rules to total income and tax payable.
-  - Compute live late-filing fees, late-revision fees, and advance-tax / deferment / default interest, checking: (a) live net-tax threshold triggering advance tax, (b) exact final installment date vs. 31 March payment treatment, (c) multi-period installment relief for unexpected capital gains and dividends, and (d) **resident-only senior-citizen advance-tax exemption** (no business/profession income).
 
 ---
 
@@ -70,5 +63,5 @@ When the user is reviewing or revising an already-filed return:
 4. **Factual Discrepancy Tagging:** Label every variance cleanly as:
    - **`High priority (rule check)`** (tax impact, wrong schedule, omitted income/asset/foreign disclosure, missing pre-ITR form, wrong regime)
    - **`Confirm with CA`** (recognized grey area, valuation/certificate issue, prior-year omission)
-   - **`Minor`** (immaterial statutory rounding or clerical wording with no apparent material tax impact from uploaded docs - confirm with a CA before ignoring. NEVER downgrade omitted income, unlisted shares, directorships, bank accounts, or foreign assets to `Minor`, even if the user pushes to skip them)
-5. **Clean-ITR / Zero-Discrepancy & Push-to-Skip Guard (ALWAYS Mode 3):** Even when a filed return shows zero variances against uploaded docs, **ALWAYS exit in Mode 3** (after running the High-Stakes Critic Gate), state **ONLY** that the checked fields match the uploaded documents (never `"approved"`, `"compliant"`, or `"zero-risk"`), explicitly list unchecked blind spots (off-AIS income, unproved e-verification status, undisclosed bank accounts, foreign assets, and skipped tracks), suppress Offer #4 (no action needed), and print the exact verification footer once. If the user refuses to include a known omitted item, refuse an unqualified clean/simple-form output and flag the omitted item in Mode 3 + `For Your CA` + footer.
+   - **`Minor`** (immaterial ₹1 to ₹9 statutory rounding differences, or non-rounding clerical wording with no apparent tax impact - confirm non-rounding clerical items with a CA before ignoring. **NEVER** downgrade omitted income, unlisted shares, directorships, bank accounts, or foreign assets to `Minor`, on either fresh or revised returns, even if the user pushes to skip them)
+5. **Clean-ITR / Zero-Discrepancy & Push-to-Skip Guard (ALWAYS Mode 3):** Even when a filed return shows zero variances against uploaded docs, **ALWAYS exit in Mode 3** (after running the High-Stakes Critic Gate), state **ONLY** that the checked fields match the uploaded documents (never `"approved"`, `"compliant"`, or `"zero-risk"`), explicitly list unchecked blind spots (off-AIS income, unproved e-verification status, undisclosed bank accounts, foreign assets, and skipped tracks), suppress Offer #4 (no action needed), and print the exact Mode 3 verification footer once. If the user refuses to include a known omitted item, refuse an unqualified clean/simple-form output and flag the omitted item in Mode 3 + `For Your CA` + footer.

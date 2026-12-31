@@ -1,6 +1,6 @@
 # Canonical Statutory Rates, Deadlines, Thresholds & Official Errata (India)
 
-**Verified as of:** 30 December 2026  
+**Verified as of:** 31 December 2026  
 **Scope:** Compact numeric checklist of statutory deadlines, thresholds, notified CII integers, and known official errata. Always follow the **Live Official Verification Protocol** (`SKILL.md` Sec 3), and any newer official notification, circular, or extension on `incometaxindia.gov.in`, `incometax.gov.in`, `egazette.gov.in`, or `rbi.org.in` prevails.
 
 ---
@@ -9,13 +9,19 @@
 
 | Item | Statutory Deadline | Key Legal Conditions |
 |---|---|---|
-| **FAST-DS 2026 Form 1** | **31 Dec 2026** (11:59 PM IST) | Hard deadline under Rule 2(4), Notification No. 114/2026 (unextended as of 30 Dec 2026). Strictly ONE consolidated Form 1, with no additions or revisions once Form 2 issues (Q84). |
-| **FAST-DS 2026 Form 2, Payment, Form 3 & Form 4** | **Form 2:** within **1 month** from end of Form 1 month (`Rule 6`)<br>**Payment & Form 3:** **2 months** interest-free from end of **Form 2 receipt month**, plus **2 extra months** at 1%/month (or part) simple interest<br>**Form 4:** within **1 month** from end of Form 3 month (`Rule 8`) | Example: Dec 2026 Form 1 -> Form 2 due by **31 Jan 2027** -> interest-free payment by **31 Mar 2027**, 4-month voiding outer limit **31 May 2027**. Paid via **Challan ITNS 289** (AY 2026-27 pre-filled, **part payments permitted** before Form 3 u/r 7). Void if full payment + Form 3 not completed within the 4-month window. Non-refundable (**FA 2026 Sec 138**). Grievance on Form 2 does NOT stay payment (Q91). |
-| **AY 2026-27 Belated ITR (u/s 139(4))** | **31 Dec 2026** | Late fee u/s 234F + interest u/s 234A/B/C. Locks taxpayer into New Tax Regime (Sec 115BAC(1A)) and forfeits capital/business loss carry-forward. |
-| **AY 2026-27 Free Revised ITR (u/s 139(5))** | **31 Dec 2026** | Free revision if an original/belated return was filed. E-verify within 30 days. |
-| **AY 2026-27 Paid Revised ITR (u/s 139(5) + Sec 234-I)** | **1 Jan 2027 to 31 Mar 2027** | Fee u/s 234-I: **INR 1,000** (total income <= INR 5 lakh, including INR 0 income) or **INR 5,000** (> INR 5 lakh), unless regular assessment finishes earlier (143(1) intimation is not an assessment). |
-| **AY 2026-27 Form 67 (FTC)** | **31 Mar 2027** | Allowed u/r 128(9) if ITR was filed within the original or belated window u/s 139(1) or 139(4) (i.e., by 31 Dec 2026), or on/before ITR-U for newly offered income. In practice, file **before** ITR to avoid CPC 143(1) disallowance. |
+| **FAST-DS 2026 Form 1** | **31 Jan 2027** (11:59 PM IST) | Extended from 31 Dec 2026 by **CBDT Notification No. 169/2026** (`G.S.R. 1123(E)`, F. No. 370149/300/2026-TPL, dated 30 Dec 2026, amending Rule 2(4) of Notif. 114/2026). Valuation date stays **31 Mar 2026** and caps/fees/FX remain unchanged. Strictly ONE consolidated Form 1 for past-year omissions (AY 2025-26 and earlier only per Q68), with no additions or revisions once Form 2 issues (Q84). |
+| **FAST-DS 2026 Form 2, Payment, Form 3 & Form 4** | **Form 2:** within **1 month** from end of Form 1 month (`Rule 6`)<br>**Payment & Form 3:** **2 months** interest-free from end of **Form 2 receipt month**, plus **2 extra months** at 1% **per month or part of a month** simple interest<br>**Form 4:** within **1 month** from end of Form 3 month (`Rule 8`) | Examples: Dec 2026 Form 1 -> Form 2 due by **31 Jan 2027** -> interest-free payment by **31 Mar 2027**, 4-month voiding outer limit **31 May 2027**. Jan 2027 Form 1 -> Form 2 due by **28 Feb 2027** -> interest-free payment by **30 Apr 2027**, 4-month voiding outer limit **30 Jun 2027**. Paid via **Challan ITNS 289** (AY 2026-27 pre-filled, **part payments permitted** before Form 3 u/r 7). Void if full payment + Form 3 not completed within the 4-month window. Non-refundable (**FA 2026 Sec 138**). Grievance on Form 2 does NOT stay payment (Q91). |
+| **AY 2026-27 Belated ITR (u/s 139(4))** | **31 Dec 2026** *(not extended as of 31 Dec 2026)* | Late fee u/s 234F + interest u/s 234A/B/C. Locks taxpayer into New Tax Regime (Sec 115BAC(1A)) and forfeits capital/business loss carry-forward. |
+| **AY 2026-27 Free Revised ITR (u/s 139(5))** | **31 Dec 2026** *(not extended as of 31 Dec 2026)* | Free revision if an original/belated return was filed and e-verified. E-verify revised return within 30 days. |
+| **AY 2026-27 Paid Revised ITR (u/s 139(5) + Sec 234-I)** | **1 Jan 2027 to 31 Mar 2027** *(ONLY if AY 2026-27 ITR was already filed by 31 Dec 2026)* | Fee u/s 234-I: **INR 1,000** (total income <= INR 5 lakh, including INR 0 income) or **INR 5,000** (> INR 5 lakh), unless regular assessment finishes earlier (143(1) intimation is not an assessment). Original return must be validly e-verified first. |
+| **AY 2026-27 Form 67 (FTC)** | **31 Mar 2027** | Allowed u/r 128(9) ONLY if ITR was filed within the original or belated window u/s 139(1) or 139(4) (i.e., by 31 Dec 2026), or on/before ITR-U for newly offered income. In practice, file **before** ITR to avoid CPC 143(1) disallowance. |
 | **ITR-U (u/s 139(8A) / Sec 263(6))** | **48 months** from end of relevant AY | Additional tax u/s 140B: **25%** (0-12m), **50%** (12-24m), **60%** (24-36m), **70%** (36-48m), plus **+10%** u/s 140B(3A) if filed after a Sec 148 notice. **`Sec 139(8A)` 1st Proviso bar:** CANNOT be filed for nil additional tax (e.g., where Form 67 FTC wipes out Indian tax), refunds, fresh/increased loss returns (FA 2026 permits reducing a prior timely `Sec 139(3)` loss), or Schedule FA-only updates. **3rd Proviso bar:** barred if search/survey/pending proceeding applies (other than post-148 notice per FA 2026) OR AO communicated BMA/PMLA/`Sec 90/90A` (CRS/FATCA) info before filing. Gives **ZERO BMA immunity**. |
+
+### 1A. Turn-1 & Resume Date Gate Rules (Always Re-Check `date_gate_checked` vs. Today)
+- **Unknown date:** Infer today's date via live web search if available, else ask warmly first (*"Quick check before we start: what is today's date so I check the right filing deadlines?"*, placing the Turn-1 companion note on Check 1 only).
+- **On or before `31 Dec 2026`:** FAST-DS 2026 **Form 1** is open until **`31 Jan 2027` (11:59 PM IST)** (Notif. 169/2026, G.S.R. 1123(E), dated 30 Dec 2026, valuation date stays 31 Mar 2026). AY 2026-27 belated and free revised ITRs close **`31 Dec 2026`** (unless extended).
+- **`1 Jan 2027` to `31 Jan 2027`:** Show a short plain-bullet note above Check 1 (NO lettered options): FAST-DS 2026 Form 1 stays **open until `31 Jan 2027`**, while AY 2026-27 belated and free revised ITRs closed `31 Dec 2026` (check live for any extension, and paid AY 2026-27 revisions with Sec 234-I fee plus Form 67 remain open until **`31 Mar 2027`** ONLY if an AY 2026-27 ITR was filed by `31 Dec 2026`).
+- **After `31 Jan 2027`:** Check live `incometaxindia.gov.in` / `egazette.gov.in` for any further extension. If web search is off or blocked, state clearly **"FAST-DS Form 1 was scheduled to close 31 Jan 2027 (unverified offline - check `incometaxindia.gov.in` or a CA before assuming closed)"** (NEVER call Form 1 definitively `"closed"` offline). Show a short **plain-bullet banner** above Check 1 (**NO `(a)` to `(e)` letters** so zero collision with Check 1 `a/b/c`) listing open paths: already-filed Form 1 payment/completion (`Ref 3` Sec 6 shortcut), paid AY 2026-27 revised ITR & Form 67 (till `31 Mar 2027` if AY 2026-27 ITR was filed by 31 Dec 2026), FY 2026-27 foreign assets, past-year ITR-U/BMA defense, and FEMA compliance.
 
 ---
 
@@ -23,7 +29,7 @@
 
 | Parameter | Official Value | Citation |
 |---|---|---|
-| **Valuation Date** | **31 March 2026** | Rule 2(1)(e), Notification No. 114/2026 |
+| **Valuation Date** | **31 March 2026** *(unchanged by Notif. 169/2026)* | Rule 2(1)(e), Notification No. 114/2026 |
 | **RBI USD/INR Reference Rate (FAST-DS ONLY)** | **INR 94.6543 per USD** (30 Mar 2026, as RBI published no rate on 31 Mar 2026) | CBDT Supplementary FAQ Q55, Rule 3(4) *(do NOT use for Schedule FA or ITR income)* |
 | **Category A (Sec 133 Table Sl. No. 1)** | **60% total** (30% tax + 30% additional amount), strict cap **<= INR 1 Crore** (aggregate undisclosed assets + income), **ZERO FTC / DTAA relief** | Sec 133, Rule 4, Rule 5(1), FAQ Q15, Q17, Q87 |
 | **Category B (Sec 133 Table Sl. No. 2)** | **Flat INR 1,00,000 fee** across all eligible assets & years, strict cap **<= INR 5 Crore** (aggregate value of tax-paid / NR-acquired assets omitted from Schedule FA) | Sec 133, Rule 4, Rule 5(1), FAQ Q16, Q19, Q82, Q83 |

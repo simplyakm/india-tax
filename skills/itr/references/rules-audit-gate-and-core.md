@@ -1,6 +1,6 @@
-# Evergreen Rules: Non-Audit Gate, Deadlines, Residency, Regimes, Salary, House Property & Other Sources
+# Core Rules: Non-Audit Gate, Deadlines, Residency, Regimes, Salary, House Property, Other Sources & Universal Return Checks
 
-**Evergreen Reference (Zero Hardcoded Yearly Rates, Thresholds, or Act-Specific Section/Form Numbers):** Always verify live Tier 1 official rules for the user's chosen 12-month period (`official-sources-and-runtime-rules.md` Sec 1-2) before computing totals.
+**Live-Lookup Reference (No Yearly Tax Slabs, Rates, CII Numbers, or Act-Specific Section/Form Numbers Hardcoded):** Always verify live Tier 1 official rules and thresholds for the user's chosen 12-month period (`official-sources-and-runtime-rules.md` Sec 1 to 2) before computing totals.
 
 ---
 
@@ -15,8 +15,8 @@ Strictly **non-audit individual taxpayers ONLY** (including legal heirs acting f
 5. **Personal ODI Requiring CA-Certified Annual Performance Reports (APR):** Holding >10% stake or control in a foreign entity requiring CA-certified APR filings under RBI Overseas Investment rules.
 6. **Active Statutory IT, BMA, FEMA, or ED Notices:** Any open statutory scrutiny, assessment, or reassessment proceeding, or active statutory BMA, FEMA, or ED notice (routine automated processing intimations and routine informational ITD NUDGE/CRS SMS or emails remain **in scope**).
 
-### Strict Full Fail-Closed on Audit Uncertainty (With Clean Phase-0 Sequencing)
-- During Phase 0 (Check 1), stop immediately ONLY for clear Tier 1 triggers (`c`: entity/HUF, known tax/AMT/TP audit, partner in audited firm, active statutory IT/BMA/FEMA/ED notice).
+### Strict Full Fail-Closed on Audit Uncertainty (With Clean Intake Sequencing)
+- During Check 1, stop immediately ONLY for clear Tier 1 triggers (`c`: entity/HUF, known tax/AMT/TP audit, partner in audited firm, active statutory IT/BMA/FEMA/ED notice).
 - If a user picks `b` (active freelance, business, F&O, or intraday trading without a clear Tier 1 trigger yet), first capture the target 12-month period (Check 2), verify live Tier 1 audit thresholds, and request broker P&L / gross receipts + prior-year ITR PDF as Batch 1.
 - If turnover, gross receipts, aggregate cash-transaction ratio, prior presumptive history, or partnership-firm audit status STILL cannot be confirmed - OR if live Tier 1 audit thresholds or required broker P&L / prior ITR remain missing/unverified before any tax calculation - **pause immediately** and tag:
   **`Audit status: UNCONFIRMED - cannot rule out tax audit, confirm with a practising CA before continuing`**
@@ -24,7 +24,7 @@ Strictly **non-audit individual taxpayers ONLY** (including legal heirs acting f
 
 ### Stop Behavior (Mandatory)
 - Do **NOT** output a Balance Sheet/P&L, turnover certification, final tax computation, or manual portal filing walkthrough.
-- Reassure the taxpayer in plain English that stopping here is strictly this self-review tool's non-audit scope limit (not a penalty verdict), cite the live Tier 1 trigger, and offer **ONLY** a brief **Factual Document-Inventory Summary for a Practising CA** (`official-sources-and-runtime-rules.md` Sec 7) + exact 1-line verification footer once.
+- Reassure the taxpayer in plain English that stopping here is strictly this self-review tool's non-audit scope limit (not a penalty verdict), cite the live Tier 1 trigger, and offer **ONLY** a brief **Factual Document-Inventory Summary for a Practising CA** (`official-sources-and-runtime-rules.md` Sec 7) + exact Mode 3 verification footer once.
 
 ### Silent Auto Audit-Gate & Auto-Inference on Every Upload
 - On **every** uploaded ITR PDF, annual portal tax statement, salary TDS certificate, or broker P&L (even if the user picked `a`, personal non-audit, on Check 1), silently check:
@@ -47,13 +47,13 @@ Verify live for the user's exact 12-month period (`01 Apr` to `31 Mar`):
 - **Non-Audit Deadlines ONLY (Never Apply an Audit Due Date):**
   - Distinguish the live **non-business** original due date from any distinct **non-audit business/profession** original due date (crucial for regime opt-out and loss carry-forward).
   - Check late CBDT extension circulars, belated return window/fees/regime-lock/loss-forfeiture rules, revised return window (free vs. paid fee tiers, regular-assessment cutoff, and whether a belated return can be revised), updated-return eligibility/additional-tax slabs/statutory bars (nil-tax, refund, loss, prior CRS/search/proceeding bars), foreign tax credit statement deadlines (including on updated returns), and e-verification window + effect of late verification.
-- **Domestic Non-Income Mandatory Filing Triggers (Never Auto-Skip Low Income):** Check live mandatory filing triggers even below the basic exemption limit (high current/savings bank deposits, foreign travel expenditure, electricity expenditure, high TDS/TCS, or high business/profession receipts). Never conclude "no ITR needed" purely from low income without asking 1 quick check covering those triggers, ROR zero-income foreign-asset/joint-account filing duty, TDS/TCS refund claims, and loss carry-forward, then exiting in **Mode 3** with the exact verification footer advising confirmation with a CA or tax practitioner before skipping.
+- **Domestic Non-Income Mandatory Filing Triggers (Never Auto-Skip Low Income):** Check live mandatory filing triggers even below the basic exemption limit (high current/savings bank deposits, foreign travel expenditure, electricity expenditure, high TDS/TCS, or high business/profession receipts). Never conclude "no ITR needed" purely from low income without asking 1 quick check covering those triggers, ROR zero-income foreign-asset/joint-account filing duty, TDS/TCS refund claims, and loss carry-forward, then exiting in **Mode 3** (tagging income/TDS `User figure` and advising checking AIS/26AS on `incometax.gov.in` if not uploaded) with the exact Mode 3 verification footer advising confirmation with a CA or tax practitioner before skipping.
 
 ---
 
 ## 2. Track 2 - Residency, Age Bracket, Candidate ITR Form & Regime Comparison
 
-- **Residency & Age Bracket:** Confirm Indian tax residency (ROR, RNOR, or NRI) via live day-count, **deemed residency** (Indian citizen with India-sourced income above the live threshold not liable to tax elsewhere -> deemed RNOR), **120-day visiting Indian citizen/PIO RNOR rule**, and departure/return rules (checking employment-abroad day-count exceptions for emigrating Indian citizens). **Infer age bracket** (general, senior, super senior) from uploaded documents first, asking ONLY if missing AND material to live slab/deduction/advance-tax cutoffs.
+- **Residency & Age Bracket:** Confirm Indian tax residency (ROR, RNOR, or NRI) via live day-count, **0-day deemed residency** (Indian citizen with India-sourced income above the live threshold not liable to tax elsewhere -> deemed RNOR, no prior-year stay test required, stays FEMA non-resident if living abroad), **reduced-day visiting Indian citizen/PIO RNOR rule** (verifying BOTH the live reduced India-stay day count AND the mandatory multi-year prior-stay limb across the preceding 4 financial years - a visiting NRI below that prior-4-year day count stays NR, not RNOR), and departure/return rules (checking employment-abroad day-count exceptions for emigrating Indian citizens). **Infer age bracket** (general, senior, super senior) from uploaded documents first, asking ONLY if missing AND material to live slab/deduction/advance-tax cutoffs.
 - **NRI Tax Traps:** If NRI, check live rules barring resident tax rebate, barring unexhausted basic-exemption-limit (BEL) adjustment against special-rate capital gains, and requiring a Tax Residency Certificate (TRC) plus live electronic declaration form for DTAA relief on Indian-sourced income.
 - **In-Scope Community-of-Property Spouses:** For non-audit married taxpayers governed by statutory community-of-property apportionment (with zero audited/TP firm partnership), check live 50:50 non-salary income apportionment rules.
 - **Candidate ITR Form Eligibility (Verify Live):** Check every live eligibility gate before naming a candidate form: total-income cap (and whether exempt-tier long-term capital gains count inside that cap), house-property count, carried-forward or current losses, capital-gains types, agriculture-income threshold, foreign assets/foreign income/signing authority, company directorship, held unlisted equity shares, deferred startup ESOP tax, cash-withdrawal TDS, and business/presumptive exclusions.
@@ -69,7 +69,7 @@ Verify live for the user's exact 12-month period (`01 Apr` to `31 Mar`):
 - **3-Way Salary Tie-Out:** Reconcile annual salary TDS certificate (all parts), employer perquisites statement, and annual portal tax credit / information statements.
 - **Salary Component Split:** Separate regular salary, taxable perquisites (flagging when RSU/ESOP/ESPP perquisites are lumped into regular salary with zero shown in the perquisites line - retain detailed employer breakups as tax-paid proof), and profits in lieu of salary.
 - **Multiple Employers (High-Error Zone):** Combine all employers cleanly, apply **only ONE standard deduction** and **only ONE basic exemption slab**, and flag any resulting advance-tax / self-assessment tax shortfall and interest.
-- **Retirement Caps, Terminal Benefits & Early EPF:** Verify live aggregate annual cap on employer retirement contributions (EPF + NPS + Superannuation) and taxable annual accretion on excess contributions, live lifetime exemption caps and new-regime availability for terminal benefits (gratuity, leave encashment, retrenchment/VRS), and taxability of **EPF withdrawals before 5 years of continuous service**.
+- **Retirement Caps, Terminal Benefits & Early EPF:** Verify live aggregate annual cap on employer retirement contributions (EPF + NPS + Superannuation) and taxable annual accretion on excess contributions, live lifetime exemption caps and new-regime availability for terminal benefits (gratuity, leave encashment, retrenchment/VRS), and taxability of **EPF withdrawals before the live continuous-service period**.
 - **Exemptions & Deductions (Verify Live by Regime):**
   - Check which items are allowed under each regime (employer/personal retirement contributions, HRA - verifying exact salary definition, live qualifying metro list, landlord PAN threshold, and high-rent TDS rule - LTA, professional tax, investment/insurance/medical/disability/education-loan/donation deductions, savings/deposit interest deductions & mutual exclusions).
   - Check timing and mandatory pre-ITR form rules for **salary-arrears relief**.
@@ -102,3 +102,15 @@ Verify live for the target period and regime:
   - **Live TDS Thresholds:** Check resident vs. NRI and senior-citizen TDS differences.
   - **Share Buybacks & Dividend/MF Expense Deductions:** Verify exact live rules on the **transaction date** (distinguishing **domestic vs. foreign company buybacks**, promoter vs. non-promoter treatment, deemed dividend vs. capital gains by effective date, whether **zero expense/cost deduction** applies during a deemed-dividend buyback window, buyback TDS tie-out, separate capital loss creation and **loss forfeiture if the return is belated**, plus live expense-deduction limits on ordinary dividend/mutual-fund income).
   - **Exempt Income Schedule:** Verify PPF interest, EPF taxable interest on excess employee contributions above the live threshold, small-savings schemes, and life-insurance maturity exemptions (checking live aggregate annual premium caps) so exempt income is properly disclosed without being erroneously taxed.
+
+---
+
+## 6. Universal Return Completion Checks (Always Loaded for Every Taxpayer)
+
+Verify these on EVERY fresh or revised return (even pure salaried returns with zero business or losses):
+- **Domestic Bank Accounts:** List **all** active/non-dormant domestic bank accounts held at any time during the period (masked to last 4 digits in chat/state), noting which single account is **prevalidated** for tax refunds (never nominate CGAS).
+- **Assets & Liabilities (Schedule AL) & Directorships:** Check live total-income threshold triggering **Schedule AL** (reported at **cost**, not market value, together with corresponding liabilities - confirm whether foreign assets disclosed in Schedule FA must also appear in Schedule AL). Note that **for NRIs and RNORs (including living-abroad deemed RNORs), Schedule AL covers Indian assets only** (global assets apply to RORs). Check company directorship disclosures (mask DIN in chat/state per `SKILL.md` Sec 4.2).
+- **Tax Credits Tie-Out:** Reconcile every TDS, TCS, advance-tax, and self-assessment tax (SAT) challan via 3-way tie-out (source certificates vs. annual portal tax credit statements vs. return/draft, masking challan CIN/Ack to last 4 digits). Note that **cash-withdrawal TDS credit is a tax credit ONLY, NOT taxable income**.
+- **Statutory Rounding, Interest & Fees:**
+  - Apply live statutory rounding rules to total income and tax payable.
+  - Compute live late-filing fees, late-revision fees, and advance-tax / deferment / default interest, checking: (a) live net-tax threshold triggering advance tax, (b) exact final installment date vs. 31 March payment treatment, (c) multi-period installment relief for unexpected capital gains and dividends, and (d) **resident-only senior-citizen advance-tax exemption** (no business/profession income).
